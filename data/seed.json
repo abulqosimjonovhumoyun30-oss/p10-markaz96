@@ -1,0 +1,188 @@
+{
+  "meta": {
+    "projectCode": "P10",
+    "systemName": "MARKAZ-96 · O‘quv Markazi Axborot Tizimi",
+    "version": "1.0.0",
+    "release": "Birinchi reliz (1 kurs, 2 guruh)"
+  },
+  "courses": [
+    {
+      "id": "KURS-01",
+      "code": "WEB-101",
+      "title": "Web Dasturlash Asoslari (HTML, CSS, JS)",
+      "durationWeeks": 12,
+      "days": "Dushanba, Chorshanba, Juma",
+      "levels": ["Boshlang‘ich", "O‘rta", "Yuqori"],
+      "fee": "850 000 so‘m / oy"
+    }
+  ],
+  "teachers": [
+    {
+      "id": "TCH-01",
+      "name": "Dilshod Karimov",
+      "specialty": "Frontend & Web Asoslari",
+      "shiftLabel": "Ertalabki smena"
+    },
+    {
+      "id": "TCH-02",
+      "name": "Malika Tursunova",
+      "specialty": "JavaScript & Amaliy loyihalar",
+      "shiftLabel": "Kechki smena"
+    }
+  ],
+  "groups": [
+    {
+      "id": "GRP-AM",
+      "courseId": "KURS-01",
+      "code": "AM-101",
+      "name": "Ertalabki guruh",
+      "shift": "Ertalabki",
+      "timeSlot": "09:00 – 11:00",
+      "days": "Du / Chor / Ju",
+      "room": "101-xona",
+      "level": "Boshlang‘ich",
+      "teacherId": "TCH-01",
+      "capacity": 5,
+      "nextLessons": [
+        { "date": "2026-12-18", "topic": "HTML5 Semantik Teglar", "room": "101-xona", "time": "09:00" },
+        { "date": "2026-12-21", "topic": "CSS Box Model va Grid", "room": "101-xona", "time": "09:00" },
+        { "date": "2026-12-23", "topic": "JavaScript O‘zgaruvchilar", "room": "101-xona", "time": "09:00" }
+      ]
+    },
+    {
+      "id": "GRP-PM",
+      "courseId": "KURS-01",
+      "code": "PM-204",
+      "name": "Kechki guruh",
+      "shift": "Kechki",
+      "timeSlot": "18:30 – 20:30",
+      "days": "Du / Chor / Ju",
+      "room": "204-xona",
+      "level": "Boshlang‘ich",
+      "teacherId": "TCH-02",
+      "capacity": 5,
+      "nextLessons": [
+        { "date": "2026-12-18", "topic": "HTML5 Forma va Validatsiya", "room": "204-xona", "time": "18:30" },
+        { "date": "2026-12-21", "topic": "CSS Flexbox va Layout", "room": "204-xona", "time": "18:30" },
+        { "date": "2026-12-23", "topic": "DOM Boshqaruvi Asoslari", "room": "204-xona", "time": "18:30" }
+      ]
+    }
+  ],
+  "students": [
+    {
+      "id": "STU-001",
+      "fullName": "Sardorbek Olimov",
+      "phone": "+998901112233",
+      "courseId": "KURS-01",
+      "level": "Boshlang‘ich",
+      "preferredShift": "Ertalabki",
+      "groupId": "GRP-AM",
+      "status": "FAOL",
+      "enrolledAt": "2026-12-10T09:00:00Z"
+    },
+    {
+      "id": "STU-002",
+      "fullName": "Aziza Rahimova",
+      "phone": "+998902223344",
+      "courseId": "KURS-01",
+      "level": "Boshlang‘ich",
+      "preferredShift": "Ertalabki",
+      "groupId": "GRP-AM",
+      "status": "FAOL",
+      "enrolledAt": "2026-12-10T09:15:00Z"
+    },
+    {
+      "id": "STU-003",
+      "fullName": "Jasur Toshmatov",
+      "phone": "+998903334455",
+      "courseId": "KURS-01",
+      "level": "Boshlang‘ich",
+      "preferredShift": "Ertalabki",
+      "groupId": "GRP-AM",
+      "status": "FAOL",
+      "enrolledAt": "2026-12-10T10:00:00Z"
+    },
+    {
+      "id": "STU-004",
+      "fullName": "Madina Xolmatova",
+      "phone": "+998904445566",
+      "courseId": "KURS-01",
+      "level": "Boshlang‘ich",
+      "preferredShift": "Kechki",
+      "groupId": "GRP-PM",
+      "status": "FAOL",
+      "enrolledAt": "2026-12-11T14:00:00Z"
+    },
+    {
+      "id": "STU-005",
+      "fullName": "Boburmirzo Alimov",
+      "phone": "+998905556677",
+      "courseId": "KURS-01",
+      "level": "Boshlang‘ich",
+      "preferredShift": "Kechki",
+      "groupId": "GRP-PM",
+      "status": "FAOL",
+      "enrolledAt": "2026-12-11T15:20:00Z"
+    },
+    {
+      "id": "STU-006",
+      "fullName": "Ziyoda Ergasheva",
+      "phone": "+998906667788",
+      "courseId": "KURS-01",
+      "level": "Boshlang‘ich",
+      "preferredShift": "Kechki",
+      "groupId": "GRP-PM",
+      "status": "FAOL",
+      "enrolledAt": "2026-12-12T11:10:00Z"
+    },
+    {
+      "id": "STU-007",
+      "fullName": "Rustam Qodirov",
+      "phone": "+998907778899",
+      "courseId": "KURS-01",
+      "level": "Boshlang‘ich",
+      "preferredShift": "Kechki",
+      "groupId": "GRP-PM",
+      "status": "FAOL",
+      "enrolledAt": "2026-12-12T12:30:00Z"
+    }
+  ],
+  "requests": [
+    {
+      "id": "REQ-101",
+      "fullName": "Nilufar Saidova",
+      "phone": "+998908889900",
+      "courseId": "KURS-01",
+      "level": "Boshlang‘ich",
+      "preferredShift": "Ertalabki",
+      "status": "KUTILMOQDA",
+      "reason": "Administrator tekshiruvida",
+      "createdAt": "2026-12-17T08:15:00Z"
+    }
+  ],
+  "attendance": [
+    { "groupId": "GRP-AM", "date": "2026-12-16", "studentId": "STU-001", "status": "KELDI" },
+    { "groupId": "GRP-AM", "date": "2026-12-16", "studentId": "STU-002", "status": "KELDI" },
+    { "groupId": "GRP-AM", "date": "2026-12-16", "studentId": "STU-003", "status": "SABABLI" },
+    { "groupId": "GRP-PM", "date": "2026-12-16", "studentId": "STU-004", "status": "KELDI" },
+    { "groupId": "GRP-PM", "date": "2026-12-16", "studentId": "STU-005", "status": "KELDI" },
+    { "groupId": "GRP-PM", "date": "2026-12-16", "studentId": "STU-006", "status": "KELMADI" },
+    { "groupId": "GRP-PM", "date": "2026-12-16", "studentId": "STU-007", "status": "KELDI" }
+  ],
+  "auditLog": [
+    {
+      "id": "LOG-001",
+      "timestamp": "2026-12-17T08:00:00Z",
+      "actor": "TIZIM",
+      "action": "INIT",
+      "details": "P10 Birinchi reliz ishga tushirildi: 1 kurs (WEB-101), 2 guruh (AM-101: 3/5, PM-204: 4/5)."
+    },
+    {
+      "id": "LOG-002",
+      "timestamp": "2026-12-17T08:15:00Z",
+      "actor": "O‘QUVCHI",
+      "action": "ARIZA_YUBORILDI",
+      "details": "Nilufar Saidova (+998908889900) Ertalabki smenaga so‘rov yubordi."
+    }
+  ]
+}

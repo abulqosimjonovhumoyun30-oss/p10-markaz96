@@ -1,0 +1,20 @@
+{
+  "name": "p10-1990-oquv-markazi",
+  "version": "1.0.0",
+  "description": "P10 - O'quv markazida kursga yozilish va guruh boshqaruvi (1990-yillar retro uslubida, Modulli Monolit)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js",
+    "check": "node --check server.js && node --check src/rules/enrollmentRules.js && node --check src/storage/jsonStore.js && node --check src/routes/apiRouter.js"
+  },
+  "keywords": [
+    "DIK1305",
+    "P10",
+    "oquv-markazi",
+    "1990s-retro",
+    "modular-monolith"
+  ],
+  "license": "MIT"
+}
