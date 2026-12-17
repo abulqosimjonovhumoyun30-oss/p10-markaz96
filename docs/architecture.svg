@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560" font-family="Tahoma, Arial, sans-serif">
+  <rect width="980" height="560" fill="#f6f3e7" stroke="#000080" stroke-width="3"/>
+  <rect x="0" y="0" width="980" height="44" fill="#000080"/>
+  <text x="20" y="28" fill="#ffffff" font-size="18" font-weight="bold">P10 · MARKAZ-96 — MODULLI MONOLIT ARXITEKTURA VA MA'LUMOT OQIMI</text>
+  <text x="740" y="28" fill="#ffd400" font-size="13" font-family="Courier New, monospace">CLIENT-SERVER · NODE 26</text>
+
+  <!-- 1. Frontend Layer -->
+  <rect x="30" y="70" width="260" height="400" fill="#dfdfdf" stroke="#404040" stroke-width="2"/>
+  <rect x="30" y="70" width="260" height="30" fill="#1084d0"/>
+  <text x="44" y="90" fill="#ffffff" font-size="13" font-weight="bold">01 / FRONTEND (Brauzerda)</text>
+  <text x="44" y="120" fill="#111" font-size="12" font-weight="bold">HTML5 + CSS3 (1990s) + Vanilla JS</text>
+  <text x="44" y="138" fill="#444" font-size="11" font-family="Courier New, monospace">public/index.html, styles.css, app.js</text>
+
+  <rect x="46" y="155" width="228" height="52" fill="#ffffff" stroke="#808080"/>
+  <text x="58" y="176" fill="#000080" font-size="12" font-weight="bold">O'quvchi UI (W01–W03)</text>
+  <text x="58" y="194" fill="#333" font-size="11">Ariza formasi, kabinet, guruh almashish</text>
+
+  <rect x="46" y="220" width="228" height="52" fill="#ffffff" stroke="#808080"/>
+  <text x="58" y="241" fill="#000080" font-size="12" font-weight="bold">Administrator UI (W04)</text>
+  <text x="58" y="259" fill="#333" font-size="11">Arizalar, sig'im nazorati, audit log</text>
+
+  <rect x="46" y="285" width="228" height="52" fill="#ffffff" stroke="#808080"/>
+  <text x="58" y="306" fill="#000080" font-size="12" font-weight="bold">O'qituvchi UI (W05)</text>
+  <text x="58" y="324" fill="#333" font-size="11">Guruhlar ro'yxati, jadval, davomat</text>
+
+  <rect x="46" y="352" width="228" height="100" fill="#071307" stroke="#404040"/>
+  <text x="58" y="374" fill="#39ff7a" font-size="11" font-family="Courier New, monospace">&gt; fetch('/api/enroll')</text>
+  <text x="58" y="394" fill="#39ff7a" font-size="11" font-family="Courier New, monospace">&gt; fetch('/api/transfer')</text>
+  <text x="58" y="414" fill="#39ff7a" font-size="11" font-family="Courier New, monospace">&gt; fetch('/api/admin/...')</text>
+  <text x="58" y="434" fill="#39ff7a" font-size="11" font-family="Courier New, monospace">&gt; fetch('/api/teacher/...')</text>
+
+  <!-- Arrow Frontend -> Backend -->
+  <line x1="290" y1="260" x2="355" y2="260" stroke="#000080" stroke-width="3"/>
+  <polygon points="355,253 369,260 355,267" fill="#000080"/>
+  <text x="295" y="246" fill="#000080" font-size="11" font-weight="bold">HTTP/JSON</text>
+
+  <!-- 2. Backend Layer (Modular Monolith) -->
+  <rect x="370" y="70" width="320" height="400" fill="#dfdfdf" stroke="#404040" stroke-width="2"/>
+  <rect x="370" y="70" width="320" height="30" fill="#006b2b"/>
+  <text x="384" y="90" fill="#ffffff" font-size="13" font-weight="bold">02 / BACKEND · MODULLI MONOLIT</text>
+  <text x="384" y="120" fill="#111" font-size="12" font-weight="bold">Node.js v26 (ESM · node:http)</text>
+  <text x="384" y="138" fill="#444" font-size="11" font-family="Courier New, monospace">server.js + src/*</text>
+
+  <rect x="386" y="155" width="288" height="62" fill="#ffffff" stroke="#808080"/>
+  <text x="398" y="176" fill="#006b2b" font-size="12" font-weight="bold">API Router (src/routes/apiRouter.js)</text>
+  <text x="398" y="194" fill="#333" font-size="11">So'rovlarni qabul qiladi, JSON tahlil qiladi</text>
+  <text x="398" y="209" fill="#333" font-size="11">va tegishli modulga uzatadi (200/400/409).</text>
+
+  <rect x="386" y="232" width="288" height="128" fill="#fffdf0" stroke="#000080" stroke-width="2"/>
+  <text x="398" y="253" fill="#000080" font-size="12" font-weight="bold">Biznes Qoidalari (src/rules/enrollmentRules.js)</text>
+  <text x="398" y="274" fill="#111" font-size="11">• B01: Takroriy telefon + kursni rad etish</text>
+  <text x="398" y="292" fill="#111" font-size="11">• B02: Bo'sh o'rin (capacity) nazorati</text>
+  <text x="398" y="310" fill="#111" font-size="11">• F04: Atomar guruh almashtirish (AM ↔ PM)</text>
+  <text x="398" y="328" fill="#111" font-size="11">• B03: O'qituvchi huquqi va davomat</text>
+  <text x="398" y="346" fill="#111" font-size="11">• F06: Audit jurnaliga yozuv qo'shish</text>
+
+  <rect x="386" y="374" width="288" height="78" fill="#ffffff" stroke="#808080"/>
+  <text x="398" y="395" fill="#006b2b" font-size="12" font-weight="bold">Repository (src/storage/jsonStore.js)</text>
+  <text x="398" y="413" fill="#333" font-size="11">Baza fayliga atomar yozish (.tmp → rename),</text>
+  <text x="398" y="431" fill="#333" font-size="11">ma'lumot yaxlitligini ta'minlash va tiklash.</text>
+
+  <!-- Arrow Backend -> Storage -->
+  <line x1="690" y1="412" x2="745" y2="412" stroke="#006b2b" stroke-width="3"/>
+  <polygon points="745,405 759,412 745,419" fill="#006b2b"/>
+  <text x="694" y="398" fill="#006b2b" font-size="11" font-weight="bold">Read/Write</text>
+
+  <!-- 3. Database & Hosting -->
+  <rect x="760" y="70" width="190" height="190" fill="#dfdfdf" stroke="#404040" stroke-width="2"/>
+  <rect x="760" y="70" width="190" height="30" fill="#a85a00"/>
+  <text x="772" y="90" fill="#ffffff" font-size="12" font-weight="bold">04 / MUHIT &amp; CI/CD</text>
+  <text x="772" y="122" fill="#111" font-size="11" font-weight="bold">GitHub Actions + Local</text>
+  <text x="772" y="142" fill="#333" font-size="11">• Node.js v26 runtime</text>
+  <text x="772" y="160" fill="#333" font-size="11">• node --test (5 ta test)</text>
+  <text x="772" y="178" fill="#333" font-size="11">• .github/workflows/ci-cd.yml</text>
+  <text x="772" y="196" fill="#333" font-size="11">• Port: 127.0.0.1:3010</text>
+  <text x="772" y="214" fill="#333" font-size="11">• Mustaqil HTML prototip</text>
+
+  <rect x="760" y="280" width="190" height="190" fill="#dfdfdf" stroke="#404040" stroke-width="2"/>
+  <rect x="760" y="280" width="190" height="30" fill="#8b0000"/>
+  <text x="772" y="300" fill="#ffffff" font-size="12" font-weight="bold">03 / MA'LUMOT BAZASI</text>
+  <text x="772" y="330" fill="#111" font-size="11" font-weight="bold">JSON Data Store</text>
+  <text x="772" y="348" fill="#444" font-size="10" font-family="Courier New, monospace">data/db.json &amp; seed.json</text>
+  <text x="772" y="370" fill="#333" font-size="11">• courses (WEB-101)</text>
+  <text x="772" y="388" fill="#333" font-size="11">• groups (AM-101, PM-204)</text>
+  <text x="772" y="406" fill="#333" font-size="11">• students &amp; requests</text>
+  <text x="772" y="424" fill="#333" font-size="11">• attendance &amp; auditLog</text>
+
+  <!-- Footer flow -->
+  <rect x="30" y="490" width="920" height="48" fill="#ffffff" stroke="#000080" stroke-width="2"/>
+  <text x="45" y="511" fill="#000080" font-size="12" font-weight="bold">ASOSIY OQIM (Namoyish ssenariysi):</text>
+  <text x="45" y="528" fill="#111" font-size="11">1. O'quvchi UI → POST /api/transfer → 2. enrollmentRules (B02 sig'im tekshiruvi) → 3. AM-101 (-1), PM-204 (+1) → 4. db.json → 5. Ikkala o'qituvchi &amp; o'quvchi UI sinxron yangilanadi.</text>
+</svg>

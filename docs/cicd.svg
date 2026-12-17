@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="980" height="420" font-family="Tahoma, Arial, sans-serif">
+  <rect width="980" height="420" fill="#f6f3e7" stroke="#000080" stroke-width="3"/>
+  <rect x="0" y="0" width="980" height="42" fill="#000080"/>
+  <text x="20" y="27" fill="#ffffff" font-size="17" font-weight="bold">P10 · CI/CD JARAYONI VA AVVALGI VERSIYAGA QAYTISH (ROLLBACK) MODELI</text>
+  <text x="740" y="27" fill="#ffd400" font-size="12" font-family="Courier New, monospace">A14 · GITHUB ACTIONS</text>
+
+  <!-- Step 1: Trigger -->
+  <rect x="24" y="80" width="128" height="100" fill="#fff" stroke="#000080" stroke-width="2"/>
+  <rect x="24" y="80" width="128" height="24" fill="#000080"/>
+  <text x="34" y="96" fill="#fff" font-size="11" font-weight="bold">1. Trigger</text>
+  <text x="34" y="124" fill="#111" font-size="11">push / pull_request</text>
+  <text x="34" y="142" fill="#555" font-size="10">main va feature/*</text>
+  <text x="34" y="160" fill="#555" font-size="10">tarmoqlarida</text>
+
+  <line x1="152" y1="130" x2="178" y2="130" stroke="#000080" stroke-width="2"/>
+  <polygon points="178,125 188,130 178,135" fill="#000080"/>
+
+  <!-- Step 2: Check & Build -->
+  <rect x="190" y="80" width="136" height="100" fill="#fff" stroke="#000080" stroke-width="2"/>
+  <rect x="190" y="80" width="136" height="24" fill="#1084d0"/>
+  <text x="200" y="96" fill="#fff" font-size="11" font-weight="bold">2. Tayyorlash</text>
+  <text x="200" y="124" fill="#111" font-size="11">Node.js v26 Setup</text>
+  <text x="200" y="142" fill="#555" font-size="10">npm run check</text>
+  <text x="200" y="160" fill="#555" font-size="10">(Sintaksis nazorati)</text>
+
+  <line x1="326" y1="130" x2="352" y2="130" stroke="#000080" stroke-width="2"/>
+  <polygon points="352,125 362,130 352,135" fill="#000080"/>
+
+  <!-- Step 3: Automated Tests -->
+  <rect x="364" y="80" width="150" height="100" fill="#fff" stroke="#006b2b" stroke-width="2"/>
+  <rect x="364" y="80" width="150" height="24" fill="#006b2b"/>
+  <text x="374" y="96" fill="#fff" font-size="11" font-weight="bold">3. Avtomatik Test</text>
+  <text x="374" y="124" fill="#111" font-size="11">npm test (node --test)</text>
+  <text x="374" y="142" fill="#333" font-size="10">• Qabul testi (AM→PM)</text>
+  <text x="374" y="160" fill="#333" font-size="10">• Rad etish (B01, B02)</text>
+
+  <line x1="514" y1="130" x2="540" y2="130" stroke="#006b2b" stroke-width="2"/>
+  <polygon points="540,125 550,130 540,135" fill="#006b2b"/>
+
+  <!-- Failure Gate -->
+  <rect x="364" y="220" width="150" height="72" fill="#ffd1d6" stroke="#b00020" stroke-width="2"/>
+  <text x="374" y="242" fill="#8c0014" font-size="11" font-weight="bold">✕ TEST MUVAFFAQIYATSIZ</text>
+  <text x="374" y="260" fill="#111" font-size="10">Reliz TO'XTATILADI!</text>
+  <text x="374" y="276" fill="#111" font-size="10">Staging/Prod ga o'tmaydi.</text>
+  <line x1="439" y1="180" x2="439" y2="212" stroke="#b00020" stroke-width="2" stroke-dasharray="4,2"/>
+  <polygon points="434,212 439,220 444,212" fill="#b00020"/>
+
+  <!-- Step 4: Package & Staging -->
+  <rect x="552" y="80" width="146" height="100" fill="#fff" stroke="#000080" stroke-width="2"/>
+  <rect x="552" y="80" width="146" height="24" fill="#a85a00"/>
+  <text x="562" y="96" fill="#fff" font-size="11" font-weight="bold">4. Paket &amp; Sinov</text>
+  <text x="562" y="124" fill="#111" font-size="11">Reliz paketi (v1.0.0)</text>
+  <text x="562" y="142" fill="#555" font-size="10">Sinov muhiti (Staging)</text>
+  <text x="562" y="160" fill="#555" font-size="10">Tasdiqlash nuqtasi ✔</text>
+
+  <line x1="698" y1="130" x2="724" y2="130" stroke="#000080" stroke-width="2"/>
+  <polygon points="724,125 734,130 724,135" fill="#000080"/>
+
+  <!-- Step 5: Deploy & Release -->
+  <rect x="736" y="80" width="218" height="100" fill="#fff" stroke="#006b2b" stroke-width="2"/>
+  <rect x="736" y="80" width="218" height="24" fill="#006b2b"/>
+  <text x="746" y="96" fill="#fff" font-size="11" font-weight="bold">5. Joriy Etish (Release)</text>
+  <text x="746" y="124" fill="#111" font-size="11">Ishlab chiqarish muhiti</text>
+  <text x="746" y="142" fill="#333" font-size="10">http://127.0.0.1:3010 (Demo v1.0.0)</text>
+  <text x="746" y="160" fill="#333" font-size="10">/api/health sog'liq tekshiruvi</text>
+
+  <!-- Rollback Box -->
+  <rect x="552" y="220" width="402" height="72" fill="#fff1b8" stroke="#a85a00" stroke-width="2"/>
+  <text x="566" y="242" fill="#7a4c00" font-size="12" font-weight="bold">↺ AVVALGI VERSIYAGA QAYTISH (ROLLBACK REJASI)</text>
+  <text x="566" y="261" fill="#111" font-size="11">Muammo aniqlansa: git revert / git checkout v0.9.0 &amp;&amp; npm start</text>
+  <text x="566" y="278" fill="#111" font-size="11">data/seed.json va avvalgi db.json nusxasi bilan holat 10 soniyada tiklanadi.</text>
+  <line x1="845" y1="180" x2="845" y2="212" stroke="#a85a00" stroke-width="2"/>
+  <polygon points="840,212 845,220 850,212" fill="#a85a00"/>
+
+  <!-- Bottom summary -->
+  <rect x="24" y="320" width="930" height="76" fill="#071307" stroke="#404040" stroke-width="2"/>
+  <text x="40" y="344" fill="#39ff7a" font-size="12" font-family="Courier New, monospace" font-weight="bold">CI/CD QOIDASI (A14):</text>
+  <text x="40" y="365" fill="#39ff7a" font-size="11" font-family="Courier New, monospace">1. Har bir commit/PR da sintaksis (npm run check) va 5 ta avtomatik test (npm test) bajariladi.</text>
+  <text x="40" y="384" fill="#39ff7a" font-size="11" font-family="Courier New, monospace">2. Testlardan bittasi ham yiqilsa (exit code != 0), pipeline reliz bosqichini bloklaydi.</text>
+</svg>
