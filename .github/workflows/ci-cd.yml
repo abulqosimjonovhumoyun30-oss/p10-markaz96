@@ -1,0 +1,47 @@
+name: P10 CI/CD Pipeline (MARKAZ-96)
+
+on:
+  push:
+    branches: [ main, "feature/**" ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-and-test:
+    name: Sintaksis va Avtomatik Testlar (CI)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodni yuklab olish (Checkout)
+        uses: actions/checkout@v4
+
+      - name: Node.js 24/26 muhitini sozlash
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Sintaksis tekshiruvi (Build/Check)
+        run: npm run check
+
+      - name: Biznes qoidalari va Qabul/Rad testlari
+        run: npm test
+
+  package-release:
+    name: Reliz Paketi va Sinov Muhiti (CD)
+    needs: verify-and-test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodni yuklab olish
+        uses: actions/checkout@v4
+
+      - name: Reliz paketini yig‘ish (v1.0.0)
+        run: |
+          mkdir -p release-bundle
+          cp -r server.js package.json README.md public src data docs release-bundle/
+          tar -czf p10-markaz96-v1.0.0.tar.gz release-bundle
+
+      - name: Reliz artefaktini saqlash
+        uses: actions/upload-artifact@v4
+        with:
+          name: p10-markaz96-v1.0.0
+          path: p10-markaz96-v1.0.0.tar.gz
