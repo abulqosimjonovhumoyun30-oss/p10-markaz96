@@ -1,0 +1,2576 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARKAZ-96 · P10 O‘quv markazida kursga yozilish va guruh boshqaruvi</title>
+  <style>
+:root {
+  --desktop-teal: #008080;
+  --desktop-grid: #007272;
+  --win-silver: #c0c0c0;
+  --win-light: #dfdfdf;
+  --win-white: #ffffff;
+  --win-dark: #808080;
+  --win-shadow: #404040;
+  --win-black: #000000;
+  --navy-start: #000080;
+  --navy-end: #1084d0;
+  --paper-cream: #f6f3e7;
+  --ink-dark: #111111;
+  --crt-bg: #071307;
+  --crt-green: #39ff7a;
+  --accept-green: #006b2b;
+  --reject-red: #b00020;
+  --warn-amber: #a85a00;
+  --font-ui: "Tahoma", "MS Sans Serif", "Verdana", sans-serif;
+  --font-serif: "Georgia", "Times New Roman", serif;
+  --font-mono: "Courier New", "Lucida Console", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--ink-dark);
+  background-color: var(--desktop-teal);
+  background-image:
+    radial-gradient(var(--desktop-grid) 1px, transparent 0),
+    radial-gradient(var(--desktop-grid) 1px, transparent 0);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+  min-height: 100vh;
+}
+
+.desktop-bg {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 14px;
+  padding: 14px 16px 24px;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.desktop-icons {
+  width: 82px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 8px;
+  flex-shrink: 0;
+}
+
+.desktop-shortcut {
+  background: transparent;
+  border: 1px dotted transparent;
+  color: #ffffff;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  padding: 4px;
+  text-shadow: 1px 1px 0 #000000;
+}
+
+.desktop-shortcut:hover {
+  border: 1px dotted #ffffff;
+  background: rgba(0, 0, 128, 0.35);
+}
+
+.pixel-icon {
+  font-size: 24px;
+  line-height: 1;
+}
+
+/* Main Windows 95 / Netscape Window */
+.win95-window {
+  flex: 1;
+  min-width: 0;
+  background: var(--win-silver);
+  border-top: 2px solid var(--win-white);
+  border-left: 2px solid var(--win-white);
+  border-right: 2px solid var(--win-shadow);
+  border-bottom: 2px solid var(--win-shadow);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
+  padding: 3px;
+}
+
+.title-bar {
+  background: linear-gradient(90deg, var(--navy-start), var(--navy-end));
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.2px;
+}
+
+.title-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.app-badge {
+  background: #ffd400;
+  color: #000000;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  padding: 1px 6px;
+  font-size: 12px;
+  border: 1px solid #000000;
+}
+
+.title-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.title-bar-controls {
+  display: flex;
+  gap: 3px;
+}
+
+.win-ctrl {
+  width: 20px;
+  height: 18px;
+  background: var(--win-silver);
+  border-top: 2px solid var(--win-white);
+  border-left: 2px solid var(--win-white);
+  border-right: 2px solid var(--win-shadow);
+  border-bottom: 2px solid var(--win-shadow);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+}
+
+.close-ctrl {
+  color: #800000;
+}
+
+/* Menu Bar */
+.menu-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 8px;
+  background: var(--win-silver);
+  border-bottom: 1px solid var(--win-dark);
+  font-size: 12px;
+}
+
+.menu-item {
+  cursor: default;
+}
+
+.menu-right-tag {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: #000080;
+  color: #ffffff;
+  padding: 1px 7px;
+}
+
+/* Address Bar */
+.browser-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-top: 1px solid var(--win-white);
+  border-bottom: 1px solid var(--win-dark);
+}
+
+.addr-label {
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.addr-box {
+  flex: 1;
+  background: var(--win-white);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 3px 8px;
+  border-top: 2px solid var(--win-dark);
+  border-left: 2px solid var(--win-dark);
+  border-right: 2px solid var(--win-white);
+  border-bottom: 2px solid var(--win-white);
+}
+
+/* Live Ticker */
+.ticker-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #101820;
+  color: #f8e71c;
+  padding: 4px 8px;
+  border-top: 2px solid var(--win-shadow);
+  border-bottom: 2px solid var(--win-white);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.ticker-badge {
+  background: #b00020;
+  color: #ffffff;
+  font-weight: 700;
+  padding: 1px 6px;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.ticker-viewport {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ticker-track {
+  display: inline-block;
+  padding-left: 10px;
+}
+
+/* Demo Bar */
+.demo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: #d8d4c4;
+  border-bottom: 1px solid var(--win-dark);
+}
+
+.demo-title {
+  font-weight: 700;
+  font-size: 12px;
+  color: #000080;
+  margin-right: 4px;
+}
+
+/* Retro Buttons */
+.btn-retro {
+  background: var(--win-silver);
+  color: var(--ink-dark);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-top: 2px solid var(--win-white);
+  border-left: 2px solid var(--win-white);
+  border-right: 2px solid var(--win-shadow);
+  border-bottom: 2px solid var(--win-shadow);
+  cursor: pointer;
+}
+
+.btn-retro:hover {
+  background: #cecece;
+}
+
+.btn-retro:active {
+  border-top: 2px solid var(--win-shadow);
+  border-left: 2px solid var(--win-shadow);
+  border-right: 2px solid var(--win-white);
+  border-bottom: 2px solid var(--win-white);
+  transform: translate(1px, 1px);
+}
+
+.btn-primary {
+  background: #000080;
+  color: #ffffff;
+  border-top: 2px solid #6b8cff;
+  border-left: 2px solid #6b8cff;
+  border-right: 2px solid #000033;
+  border-bottom: 2px solid #000033;
+}
+
+.btn-primary:hover {
+  background: #0a24a8;
+}
+
+.btn-accept {
+  background: #006b2b;
+  color: #ffffff;
+  border-top: 2px solid #59c983;
+  border-left: 2px solid #59c983;
+  border-right: 2px solid #003b17;
+  border-bottom: 2px solid #003b17;
+}
+
+.btn-reject {
+  background: #a8001d;
+  color: #ffffff;
+  border-top: 2px solid #ff7a8a;
+  border-left: 2px solid #ff7a8a;
+  border-right: 2px solid #54000d;
+  border-bottom: 2px solid #54000d;
+}
+
+.btn-sm {
+  padding: 3px 8px;
+  font-size: 11px;
+}
+
+.btn-demo {
+  background: #f5f0d8;
+  padding: 3px 9px;
+  font-size: 11px;
+}
+
+/* Folder Tabs */
+.tab-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 8px 8px 0;
+  background: var(--win-silver);
+}
+
+.tab-btn {
+  background: #b0b0b0;
+  color: #222222;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-top: 2px solid var(--win-white);
+  border-left: 2px solid var(--win-white);
+  border-right: 2px solid var(--win-shadow);
+  border-bottom: none;
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+.tab-btn.active {
+  background: var(--win-silver);
+  color: #000080;
+  padding-top: 8px;
+  margin-top: 0;
+  position: relative;
+  z-index: 2;
+  border-bottom: 2px solid var(--win-silver);
+  margin-bottom: -2px;
+}
+
+.window-body {
+  padding: 12px;
+  border-top: 2px solid var(--win-white);
+  border-left: 2px solid var(--win-white);
+  border-right: 2px solid var(--win-shadow);
+  border-bottom: 2px solid var(--win-shadow);
+  background: var(--win-silver);
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+/* Hero Banner (1990s Editorial + Terminal) */
+.retro-hero {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 12px;
+  background: var(--paper-cream);
+  border-top: 2px solid var(--win-dark);
+  border-left: 2px solid var(--win-dark);
+  border-right: 2px solid var(--win-white);
+  border-bottom: 2px solid var(--win-white);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+
+.blink-tag {
+  background: #ffd400;
+  color: #000000;
+  font-weight: 700;
+  padding: 2px 6px;
+  border: 1px solid #000000;
+}
+
+.serif-headline {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  line-height: 1.15;
+  margin: 4px 0 8px;
+  color: #000066;
+}
+
+.hero-desc {
+  margin: 0 0 12px;
+  line-height: 1.45;
+  font-size: 13px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.crt-terminal {
+  background: var(--crt-bg);
+  color: var(--crt-green);
+  font-family: var(--font-mono);
+  border-top: 2px solid var(--win-shadow);
+  border-left: 2px solid var(--win-shadow);
+  border-right: 2px solid var(--win-white);
+  border-bottom: 2px solid var(--win-white);
+}
+
+.crt-header {
+  background: #143614;
+  color: #b7ffcf;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  border-bottom: 1px solid #2b6e2b;
+}
+
+.crt-body {
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.hit-counter-box {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #e5e1cf;
+  padding: 6px 10px;
+  border: 1px solid var(--win-dark);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.odometer {
+  background: #000000;
+  color: #00ff66;
+  padding: 2px 8px;
+  letter-spacing: 3px;
+  border: 2px inset #666666;
+}
+
+/* Fieldset-style Section Box */
+.section-box {
+  position: relative;
+  border-top: 2px solid var(--win-dark);
+  border-left: 2px solid var(--win-dark);
+  border-right: 2px solid var(--win-white);
+  border-bottom: 2px solid var(--win-white);
+  background: var(--win-light);
+  padding: 16px 12px 12px;
+  margin-top: 8px;
+}
+
+.box-legend {
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  background: var(--win-silver);
+  padding: 1px 8px;
+  font-weight: 700;
+  font-size: 12px;
+  color: #000080;
+  border: 1px solid var(--win-dark);
+}
+
+.course-banner {
+  background: var(--paper-cream);
+  border: 1px solid var(--win-dark);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.groups-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.group-card {
+  background: var(--win-white);
+  border-top: 2px solid var(--win-white);
+  border-left: 2px solid var(--win-white);
+  border-right: 2px solid var(--win-shadow);
+  border-bottom: 2px solid var(--win-shadow);
+  padding: 10px 12px;
+}
+
+.group-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px groove var(--win-silver);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.group-code-tag {
+  font-family: var(--font-mono);
+  background: #000080;
+  color: #ffffff;
+  padding: 2px 7px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.seat-badge {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 2px 7px;
+  border: 1px solid #000000;
+}
+
+.seat-ok {
+  background: #c7f9d4;
+  color: #004d1f;
+}
+
+.seat-full {
+  background: #ffd1d6;
+  color: #8c0014;
+}
+
+.ascii-bar {
+  font-family: var(--font-mono);
+  background: #0d1610;
+  color: #39ff7a;
+  padding: 5px 8px;
+  margin: 8px 0;
+  font-size: 12px;
+  border: 1px inset #666666;
+}
+
+.ascii-bar.is-full {
+  color: #ff6b7a;
+}
+
+/* Two-Column Layouts & Forms */
+.two-col-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 12px;
+}
+
+.retro-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-row label {
+  font-weight: 700;
+  font-size: 12px;
+}
+
+input[type="text"],
+select {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  padding: 5px 7px;
+  background: #ffffff;
+  border-top: 2px solid var(--win-dark);
+  border-left: 2px solid var(--win-dark);
+  border-right: 2px solid var(--win-white);
+  border-bottom: 2px solid var(--win-white);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.rules-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.rule-card {
+  background: var(--paper-cream);
+  border: 1px solid var(--win-dark);
+  padding: 8px 10px;
+}
+
+.rule-card p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.shift-preview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Selector Strip */
+.selector-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  background: var(--paper-cream);
+  border: 1px solid var(--win-dark);
+  padding: 8px 10px;
+  margin-bottom: 12px;
+}
+
+.hint-text {
+  font-size: 11px;
+  color: #444444;
+}
+
+.cabinet-card {
+  background: #ffffff;
+  border: 2px inset var(--win-dark);
+  padding: 12px;
+}
+
+.kv-table,
+.retro-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  background: #ffffff;
+}
+
+.kv-table td,
+.retro-table th,
+.retro-table td {
+  border: 1px solid #999999;
+  padding: 6px 8px;
+  text-align: left;
+}
+
+.retro-table th {
+  background: #d0d0d0;
+  color: #000080;
+  font-weight: 700;
+}
+
+.status-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border: 1px solid #000000;
+}
+
+.pill-wait { background: #fff1b8; color: #7a4c00; }
+.pill-ok { background: #c7f9d4; color: #004d1f; }
+.pill-bad { background: #ffd1d6; color: #8c0014; }
+
+/* Admin Grid */
+.admin-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 12px;
+}
+
+.panel-subtitle {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: #000080;
+}
+
+.crt-log-box {
+  background: var(--crt-bg);
+  color: var(--crt-green);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.45;
+  padding: 8px;
+  height: 360px;
+  overflow-y: auto;
+  border: 2px inset #555555;
+}
+
+.log-entry {
+  border-bottom: 1px dashed #1e4d2b;
+  padding: 4px 0;
+}
+
+.log-entry.is-reject {
+  color: #ff808b;
+}
+
+/* Teacher Boards */
+.teacher-boards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.teacher-boards.single-col {
+  grid-template-columns: 1fr;
+}
+
+.teacher-card {
+  background: #ffffff;
+  border: 2px outset var(--win-white);
+  padding: 10px;
+}
+
+.teacher-filter.active {
+  background: #000080;
+  color: #ffffff;
+}
+
+.att-btns {
+  display: flex;
+  gap: 4px;
+}
+
+.att-btn {
+  font-size: 10px;
+  padding: 2px 5px;
+  border: 1px solid #666666;
+  background: #e4e4e4;
+  cursor: pointer;
+}
+
+.att-btn.active-KELDI { background: #006b2b; color: #ffffff; font-weight: 700; }
+.att-btn.active-KELMADI { background: #a8001d; color: #ffffff; font-weight: 700; }
+.att-btn.active-SABABLI { background: #c27803; color: #ffffff; font-weight: 700; }
+
+/* Status Bar */
+.status-bar {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+  font-size: 11px;
+}
+
+.status-pane {
+  padding: 3px 8px;
+  border-top: 1px solid var(--win-dark);
+  border-left: 1px solid var(--win-dark);
+  border-right: 1px solid var(--win-white);
+  border-bottom: 1px solid var(--win-white);
+  background: var(--win-silver);
+}
+
+.status-pane:first-child {
+  flex: 1;
+}
+
+.status-mid {
+  font-family: var(--font-mono);
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal-backdrop.hidden {
+  display: none;
+}
+
+.win95-modal {
+  width: 470px;
+  max-width: 92vw;
+  background: var(--win-silver);
+  border-top: 2px solid var(--win-white);
+  border-left: 2px solid var(--win-white);
+  border-right: 2px solid var(--win-shadow);
+  border-bottom: 2px solid var(--win-shadow);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.55);
+  padding: 3px;
+}
+
+.modal-title-bar.is-error {
+  background: linear-gradient(90deg, #8b0000, #c92a2a);
+}
+
+.modal-title-bar.is-success {
+  background: linear-gradient(90deg, #004d1f, #118a43);
+}
+
+.modal-body {
+  display: flex;
+  gap: 12px;
+  padding: 16px 14px 10px;
+  align-items: flex-start;
+}
+
+.modal-icon {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.modal-heading {
+  margin: 0 0 6px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.modal-message {
+  margin: 0 0 6px;
+  line-height: 1.4;
+}
+
+.modal-suggestion {
+  margin: 0;
+  background: var(--paper-cream);
+  border: 1px dashed var(--win-dark);
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 6px 14px 12px;
+}
+
+@media (max-width: 960px) {
+  .desktop-icons { display: none; }
+  .retro-hero,
+  .groups-grid,
+  .two-col-layout,
+  .admin-grid,
+  .teacher-boards {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div class="desktop-bg">
+    <!-- Desktop shortcut icons (1990s workstation touch) -->
+    <aside class="desktop-icons" aria-hidden="true">
+      <button class="desktop-shortcut" data-nav="home" type="button">
+        <span class="pixel-icon">🖥️</span>
+        <span>Markaz-96.exe</span>
+      </button>
+      <button class="desktop-shortcut" data-nav="enroll" type="button">
+        <span class="pixel-icon">📝</span>
+        <span>Ariza.frm</span>
+      </button>
+      <button class="desktop-shortcut" data-nav="student" type="button">
+        <span class="pixel-icon">🎓</span>
+        <span>Kabinet.dat</span>
+      </button>
+      <button class="desktop-shortcut" data-nav="admin" type="button">
+        <span class="pixel-icon">🗄️</span>
+        <span>Admin_DB</span>
+      </button>
+      <button class="desktop-shortcut" data-nav="teacher" type="button">
+        <span class="pixel-icon">📋</span>
+        <span>Davomat.log</span>
+      </button>
+    </aside>
+
+    <!-- Main 1995-era OS Window -->
+    <main class="win95-window" role="application" aria-label="MARKAZ-96 O'quv Markazi Tizimi">
+      <!-- Title Bar -->
+      <header class="title-bar">
+        <div class="title-bar-left">
+          <span class="app-badge">P10</span>
+          <span class="title-text">MARKAZ-96 — O‘quv markazida kursga yozilish va guruh boshqaruvi [v1.0 · 1996 Edition]</span>
+        </div>
+        <div class="title-bar-controls" aria-hidden="true">
+          <button class="win-ctrl" type="button" title="Kichraytirish">_</button>
+          <button class="win-ctrl" type="button" title="Kattalashtirish">□</button>
+          <button class="win-ctrl close-ctrl" type="button" title="Yopish">✕</button>
+        </div>
+      </header>
+
+      <!-- Classic Menu Bar -->
+      <div class="menu-bar">
+        <span class="menu-item"><u>F</u>ayl</span>
+        <span class="menu-item"><u>K</u>o‘rinish</span>
+        <span class="menu-item"><u>G</u>uruhlar</span>
+        <span class="menu-item"><u>J</u>adval</span>
+        <span class="menu-item"><u>Y</u>ordam</span>
+        <span class="menu-right-tag">DIK1305 · P10 · MODULLI MONOLIT</span>
+      </div>
+
+      <!-- Netscape-style Address & Navigation Toolbar -->
+      <div class="browser-toolbar">
+        <div class="addr-label">Manzil:</div>
+        <div class="addr-box" id="addressBar">markaz96://p10.oquv-markazi.uz/bosh-sahifa</div>
+        <button class="btn-retro btn-sm" id="btnResetDemo" type="button" title="Boshlang'ich holatga qaytarish">
+          ↺ Demo Tiklash
+        </button>
+      </div>
+
+      <!-- 1990s Scrolling Marquee / Live Telemetry Bar -->
+      <div class="ticker-strip">
+        <span class="ticker-badge">JONLI HOLAT</span>
+        <div class="ticker-viewport">
+          <div class="ticker-track" id="liveTicker">
+            P10 Birinchi reliz yuklanmoqda...
+          </div>
+        </div>
+      </div>
+
+      <!-- Guided Demo Walkthrough Strip -->
+      <section class="demo-bar" aria-label="Namoyish ssenariysi">
+        <span class="demo-title">⚡ P10 NAMOYISH SSENARIYSI:</span>
+        <button class="btn-retro btn-demo" id="demoStep1" type="button">1. Boshlang‘ich holat</button>
+        <button class="btn-retro btn-demo" id="demoStep2" type="button">2. Ertalabki → Kechki (Qabul)</button>
+        <button class="btn-retro btn-demo" id="demoStep3" type="button">3. To‘lgan guruhga urinish (Rad etish)</button>
+        <button class="btn-retro btn-demo" id="demoStep4" type="button">4. Ikkala o‘qituvchini ko‘rish</button>
+      </section>
+
+      <!-- Main Folder Tabs -->
+      <nav class="tab-strip" role="tablist">
+        <button class="tab-btn active" data-tab="home" role="tab" aria-selected="true" type="button">
+          01 · Bosh sahifa
+        </button>
+        <button class="tab-btn" data-tab="enroll" role="tab" aria-selected="false" type="button">
+          02 · Kursga yozilish
+        </button>
+        <button class="tab-btn" data-tab="student" role="tab" aria-selected="false" type="button">
+          03 · O‘quvchi kabineti
+        </button>
+        <button class="tab-btn" data-tab="admin" role="tab" aria-selected="false" type="button">
+          04 · Administrator
+        </button>
+        <button class="tab-btn" data-tab="teacher" role="tab" aria-selected="false" type="button">
+          05 · O‘qituvchi paneli
+        </button>
+      </nav>
+
+      <!-- Content Area -->
+      <div class="window-body">
+        <!-- TAB 1: HOME / W01 -->
+        <section id="tab-home" class="tab-panel active">
+          <div class="retro-hero">
+            <div class="hero-left">
+              <div class="hero-kicker">
+                <span class="blink-tag">YANGI QABUL · 1996/2026</span>
+                <span>LOYIHA KODI: <strong>P10</strong></span>
+              </div>
+              <h1 class="serif-headline">O‘quv Markazida Kursga Yozilish va Guruh Boshqaruvi</h1>
+              <p class="hero-desc">
+                Dars vaqti, o‘qituvchi va bo‘sh o‘rinlarni yagona tizimda hisobga oluvchi
+                <strong>1990-yillar retro ishchi stoli</strong> uslubidagi axborot platformasi.
+                Guruh o‘zgarganda o‘quvchi va har ikkala o‘qituvchi jadvali bir zumda yangilanadi.
+              </p>
+              <div class="hero-actions">
+                <button class="btn-retro btn-primary" data-goto="enroll" type="button">📝 Kursga yozilish →</button>
+                <button class="btn-retro" data-goto="student" type="button">🎓 O‘quvchi kabineti</button>
+                <button class="btn-retro" data-goto="admin" type="button">🛡️ Administrator</button>
+              </div>
+            </div>
+            <div class="hero-right">
+              <div class="crt-terminal">
+                <div class="crt-header">C:\MARKAZ96\STATUS.SYS</div>
+                <div class="crt-body" id="crtSummary">
+                  > KURS: WEB-101 (FAOL)<br />
+                  > GURUHLAR: 2 TA (AM-101, PM-204)<br />
+                  > QOIDA B01: TAKRORIY ARIZA TAQIQI<br />
+                  > QOIDA B02: SIG‘IM NAZORATI<br />
+                  > BAZA: JSON/MODULLI MONOLIT [OK]
+                </div>
+              </div>
+              <div class="hit-counter-box">
+                <span>TIZIM HISOBLAGICHI:</span>
+                <span class="odometer" id="visitCounter">001996</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Course & 2 Groups Grid -->
+          <div class="section-box">
+            <div class="box-legend">Birinchi reliz: 1 ta kurs va 2 ta faol guruh</div>
+            <div id="homeCourseInfo" class="course-banner"></div>
+            <div id="homeGroupsGrid" class="groups-grid"></div>
+          </div>
+        </section>
+
+        <!-- TAB 2: ENROLLMENT / W02 -->
+        <section id="tab-enroll" class="tab-panel">
+          <div class="two-col-layout">
+            <div class="section-box">
+              <div class="box-legend">W02 · Kursga yozilish so‘rovi (F01)</div>
+              <form id="enrollForm" class="retro-form">
+                <div class="form-row">
+                  <label for="inpFullName">F.I.Sh. (To‘liq ism):</label>
+                  <input id="inpFullName" name="fullName" type="text" placeholder="Masalan: Dilnoza Karimova" required />
+                </div>
+                <div class="form-row">
+                  <label for="inpPhone">Telefon raqami (+998...):</label>
+                  <input id="inpPhone" name="phone" type="text" placeholder="+998909998877" required />
+                </div>
+                <div class="form-row">
+                  <label for="inpCourse">Kurs:</label>
+                  <select id="inpCourse" name="courseId"></select>
+                </div>
+                <div class="form-row">
+                  <label for="inpLevel">Bilim darajasi:</label>
+                  <select id="inpLevel" name="level">
+                    <option value="Boshlang‘ich">Boshlang‘ich</option>
+                    <option value="O‘rta">O‘rta</option>
+                    <option value="Yuqori">Yuqori</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="inpShift">Qulay dars vaqti (Smena):</label>
+                  <select id="inpShift" name="preferredShift">
+                    <option value="Ertalabki">Ertalabki (09:00 – 11:00)</option>
+                    <option value="Kechki">Kechki (18:30 – 20:30)</option>
+                  </select>
+                </div>
+
+                <div class="form-actions">
+                  <button class="btn-retro btn-primary" type="submit">💾 So‘rov yuborish (Qabul)</button>
+                  <button class="btn-retro" id="btnFillDuplicate" type="button" title="B01 qoidasini tekshirish">
+                    ⚠ Takroriy raqam testi (B01)
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="section-box">
+              <div class="box-legend">Avtomatik qoidalar va jonli bo‘sh o‘rinlar</div>
+              <div class="rules-checklist">
+                <div class="rule-card">
+                  <strong>B01 · Takroriy ariza himoyasi:</strong>
+                  <p>Bir xil telefon raqami (+998...) bitta kursga ikki marta ariza yuborsa, tizim sababini ko‘rsatib rad etadi; avvalgi ma’lumot o‘chmaydi.</p>
+                </div>
+                <div class="rule-card">
+                  <strong>B02 · Bo‘sh o‘rin nazorati:</strong>
+                  <p>Tanlangan smenadagi guruhda bo‘sh joy <code>0</code> bo‘lsa, so‘rov rad etiladi va tizim boshqa bo‘sh guruhni taklif qiladi.</p>
+                </div>
+              </div>
+              <div id="enrollShiftPreview" class="shift-preview-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: STUDENT CABINET / W03 -->
+        <section id="tab-student" class="tab-panel">
+          <div class="section-box">
+            <div class="box-legend">W03 · O‘quvchi kabineti va guruhni almashtirish (F04)</div>
+            <div class="selector-strip">
+              <label for="selectStudentCabinet"><strong>Faol o‘quvchini tanlang:</strong></label>
+              <select id="selectStudentCabinet"></select>
+              <span class="hint-text">(Namoyish uchun: Sardorbek Olimov — Ertalabki guruhda)</span>
+            </div>
+
+            <div id="studentCabinetContent" class="two-col-layout"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: ADMIN PANEL / W04 -->
+        <section id="tab-admin" class="tab-panel">
+          <div class="section-box">
+            <div class="box-legend">W04 · Administrator boshqaruv markazi (F02, F06)</div>
+            <div class="admin-grid">
+              <div>
+                <h3 class="panel-subtitle">1. Kelib tushgan arizalar (Qabul / Rad etish)</h3>
+                <div id="adminRequestsTable"></div>
+
+                <h3 class="panel-subtitle" style="margin-top:14px;">2. Guruhlar sig‘imi va tezkor ko‘chirish</h3>
+                <div id="adminGroupsMonitor"></div>
+              </div>
+              <div>
+                <h3 class="panel-subtitle">3. Tizim Audit Jurnali (Jonli Log)</h3>
+                <div id="adminAuditLog" class="crt-log-box"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: TEACHER PANEL / W05 -->
+        <section id="tab-teacher" class="tab-panel">
+          <div class="section-box">
+            <div class="box-legend">W05 · O‘qituvchi kabineti: Guruhlar, Jadval va Davomat (F05)</div>
+            <div class="selector-strip">
+              <label><strong>Ko‘rinish rejimi:</strong></label>
+              <button class="btn-retro btn-sm teacher-filter active" data-teacher="ALL" type="button">Ikkala o‘qituvchi (Yonma-yon)</button>
+              <button class="btn-retro btn-sm teacher-filter" data-teacher="TCH-01" type="button">Dilshod Karimov (Ertalabki)</button>
+              <button class="btn-retro btn-sm teacher-filter" data-teacher="TCH-02" type="button">Malika Tursunova (Kechki)</button>
+            </div>
+            <div id="teacherBoards" class="teacher-boards"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Classic Win95 Sunken Status Bar -->
+      <footer class="status-bar">
+        <div class="status-pane" id="statusMain">TAYYOR · P10 O‘quv markazi tizimi ishlamoqda</div>
+        <div class="status-pane status-mid" id="statusCounts">AM-101: -/- | PM-204: -/-</div>
+        <div class="status-pane status-right">1996 RETRO MODE · UTF-8</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Authentic 1990s Modal Dialog for Acceptance / Rejection -->
+  <div id="retroModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="win95-modal" id="retroModalBox">
+      <div class="title-bar modal-title-bar" id="modalTitleBar">
+        <span id="modalTitleText">XABARNOMA</span>
+        <button class="win-ctrl close-ctrl" id="modalCloseX" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-icon" id="modalIcon">ℹ️</div>
+        <div class="modal-text">
+          <p class="modal-heading" id="modalHeading"></p>
+          <p class="modal-message" id="modalMessage"></p>
+          <p class="modal-suggestion" id="modalSuggestion"></p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-retro btn-primary" id="modalOkBtn" type="button">OK (Davom etish)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+/**
+ * P10 — O'quv markazida kursga yozilish va guruh boshqaruvi
+ * Biznes qoidalari va holat o'tishlari moduli (Pure ESM Business Logic).
+ */
+
+function normalizePhone(phone) {
+  return String(phone || '').replace(/[^\d+]/g, '').trim();
+}
+
+function getGroupOccupancy(state, groupId) {
+  const group = state.groups.find((g) => g.id === groupId);
+  if (!group) return null;
+  const members = state.students.filter((s) => s.groupId === groupId && s.status === 'FAOL');
+  const enrolledCount = members.length;
+  const freeSeats = Math.max(0, group.capacity - enrolledCount);
+  const teacher = state.teachers.find((t) => t.id === group.teacherId) || null;
+  const course = state.courses.find((c) => c.id === group.courseId) || null;
+
+  return {
+    ...group,
+    teacher,
+    course,
+    enrolledCount,
+    freeSeats,
+    isFull: freeSeats === 0,
+    members
+  };
+}
+
+function getEnrichedState(state) {
+  const groups = state.groups.map((g) => getGroupOccupancy(state, g.id));
+  const students = state.students.map((s) => {
+    const group = groups.find((g) => g.id === s.groupId) || null;
+    const course = state.courses.find((c) => c.id === s.courseId) || null;
+    return {
+      ...s,
+      groupName: group ? group.name : null,
+      groupCode: group ? group.code : null,
+      room: group ? group.room : null,
+      timeSlot: group ? group.timeSlot : null,
+      days: group ? group.days : null,
+      teacherName: group && group.teacher ? group.teacher.name : null,
+      nextLessons: group ? group.nextLessons : [],
+      courseTitle: course ? course.title : null
+    };
+  });
+
+  return {
+    ...state,
+    groups,
+    students
+  };
+}
+
+function appendLog(state, actor, action, details) {
+  const nextNum = state.auditLog.length + 1;
+  state.auditLog.unshift({
+    id: `LOG-${String(nextNum).padStart(3, '0')}`,
+    timestamp: new Date().toISOString(),
+    actor,
+    action,
+    details
+  });
+}
+
+/**
+ * B01 + F01: Yangi o'quvchi arizasini qabul qilish yoki takroriy/xato bo'lsa rad etish.
+ */
+function submitEnrollmentRequest(rawState, payload) {
+  const state = structuredClone(rawState);
+  const fullName = String(payload?.fullName || '').trim();
+  const phone = normalizePhone(payload?.phone);
+  const courseId = String(payload?.courseId || 'KURS-01').trim();
+  const level = String(payload?.level || '').trim();
+  const preferredShift = String(payload?.preferredShift || '').trim();
+
+  if (fullName.length < 3) {
+    return {
+      ok: false,
+      code: 'VALIDATION_ERROR',
+      reason: 'F.I.Sh. kamida 3 ta belgidan iborat bo‘lishi kerak.',
+      suggestion: 'Iltimos, to‘liq ism-sharifingizni kiriting.',
+      state
+    };
+  }
+
+  if (!/^\+998\d{9}$/.test(phone)) {
+    return {
+      ok: false,
+      code: 'INVALID_PHONE',
+      reason: 'Telefon raqami +998XXXXXXXXX formatida bo‘lishi shart.',
+      suggestion: 'Masalan: +998901234567 ko‘rinishida kiriting.',
+      state
+    };
+  }
+
+  const course = state.courses.find((c) => c.id === courseId);
+  if (!course) {
+    return {
+      ok: false,
+      code: 'COURSE_NOT_FOUND',
+      reason: 'Tanlangan kurs tizimda topilmadi.',
+      suggestion: 'Faol kurslardan birini tanlang.',
+      state
+    };
+  }
+
+  if (!course.levels.includes(level)) {
+    return {
+      ok: false,
+      code: 'INVALID_LEVEL',
+      reason: 'Tanlangan daraja ushbu kurs uchun mos emas.',
+      suggestion: `Ruxsat etilgan darajalar: ${course.levels.join(', ')}.`,
+      state
+    };
+  }
+
+  // B01: Takroriy ariza yoki faol a'zolik tekshiruvi (telefon + kurs)
+  const existingStudent = state.students.find(
+    (s) => normalizePhone(s.phone) === phone && s.courseId === courseId && s.status === 'FAOL'
+  );
+  if (existingStudent) {
+    appendLog(
+      state,
+      'TIZIM',
+      'RAD_ETILDI_TAKRORIY',
+      `${fullName} (${phone}) takroriy ariza sababli rad etildi — allaqachon faol o‘quvchi (${existingStudent.id}).`
+    );
+    return {
+      ok: false,
+      code: 'DUPLICATE_ENROLLMENT',
+      reason: `B01 qoidasi: ${phone} raqami "${course.title}" kursiga allaqachon yozilgan (${existingStudent.fullName}).`,
+      suggestion: 'Guruhni o‘zgartirish uchun "O‘quvchi kabineti"dan foydalaning.',
+      state
+    };
+  }
+
+  const existingPending = state.requests.find(
+    (r) => normalizePhone(r.phone) === phone && r.courseId === courseId && r.status === 'KUTILMOQDA'
+  );
+  if (existingPending) {
+    appendLog(
+      state,
+      'TIZIM',
+      'RAD_ETILDI_KUTILMOQDA',
+      `${fullName} (${phone}) takroriy so‘rov sababli rad etildi — faol so‘rov mavjud (${existingPending.id}).`
+    );
+    return {
+      ok: false,
+      code: 'DUPLICATE_REQUEST',
+      reason: `B01 qoidasi: ${phone} raqami bo‘yicha ko‘rib chiqilayotgan ariza (${existingPending.id}) allaqachon mavjud.`,
+      suggestion: 'Administrator tasdiqlashini kuting yoki boshqa telefon raqami bilan kiring.',
+      state
+    };
+  }
+
+  // B02: Tanlangan smenada bo'sh joy borligini tekshirish
+  const targetGroups = state.groups
+    .filter((g) => g.courseId === courseId && g.shift === preferredShift)
+    .map((g) => getGroupOccupancy(state, g.id));
+
+  if (targetGroups.length === 0) {
+    return {
+      ok: false,
+      code: 'SHIFT_NOT_FOUND',
+      reason: `"${preferredShift}" smenasi uchun guruh topilmadi.`,
+      suggestion: 'Ertalabki yoki Kechki smenani tanlang.',
+      state
+    };
+  }
+
+  const availableInShift = targetGroups.filter((g) => g.freeSeats > 0);
+  if (availableInShift.length === 0) {
+    const alternatives = state.groups
+      .map((g) => getGroupOccupancy(state, g.id))
+      .filter((g) => g.courseId === courseId && g.freeSeats > 0);
+
+    const altText =
+      alternatives.length > 0
+        ? `Muqobil bo‘sh guruh: ${alternatives.map((a) => `${a.name} (${a.timeSlot}, ${a.freeSeats} ta bo‘sh o‘rin)`).join('; ')}.`
+        : 'Hozircha barcha guruhlar to‘lgan.';
+
+    appendLog(
+      state,
+      'TIZIM',
+      'RAD_ETILDI_SIGIM',
+      `${fullName} (${phone}) "${preferredShift}" smenasida bo‘sh joy yo‘qligi sababli rad etildi.`
+    );
+
+    return {
+      ok: false,
+      code: 'GROUP_FULL',
+      reason: `B02 qoidasi: "${preferredShift}" smenasidagi guruhda bo‘sh o‘rin qolmagan (0 ta bo‘sh joy).`,
+      suggestion: altText,
+      alternatives: alternatives.map((a) => ({ id: a.id, name: a.name, shift: a.shift, freeSeats: a.freeSeats })),
+      state
+    };
+  }
+
+  const reqNum = 100 + state.requests.length + 1;
+  const newRequest = {
+    id: `REQ-${reqNum}`,
+    fullName,
+    phone,
+    courseId,
+    level,
+    preferredShift,
+    status: 'KUTILMOQDA',
+    reason: 'Administrator biriktirishini kutmoqda',
+    createdAt: new Date().toISOString()
+  };
+
+  state.requests.unshift(newRequest);
+  appendLog(
+    state,
+    'O‘QUVCHI',
+    'ARIZA_YUBORILDI',
+    `${fullName} (${phone}) "${preferredShift}" smenasi (${level}) uchun ariza yubordi [${newRequest.id}].`
+  );
+
+  return {
+    ok: true,
+    code: 'REQUEST_CREATED',
+    message: `Arizangiz (${newRequest.id}) muvaffaqiyatli qabul qilindi!`,
+    request: newRequest,
+    state
+  };
+}
+
+/**
+ * F02 + F04: Administrator arizani mos guruhga biriktiradi yoki rad etadi.
+ */
+function processEnrollmentRequest(rawState, { requestId, action, groupId, rejectReason }) {
+  const state = structuredClone(rawState);
+  const req = state.requests.find((r) => r.id === requestId);
+  if (!req) {
+    return { ok: false, code: 'REQUEST_NOT_FOUND', reason: 'Ariza topilmadi.', state };
+  }
+  if (req.status !== 'KUTILMOQDA') {
+    return { ok: false, code: 'ALREADY_PROCESSED', reason: 'Ushbu ariza allaqachon ko‘rib chiqilgan.', state };
+  }
+
+  if (action === 'REJECT') {
+    req.status = 'RAD_ETILDI';
+    req.reason = String(rejectReason || 'Administrator tomonidan rad etildi').trim();
+    appendLog(state, 'ADMIN', 'ARIZA_RAD_ETILDI', `${req.id} (${req.fullName}) rad etildi: ${req.reason}`);
+    return {
+      ok: true,
+      code: 'REQUEST_REJECTED',
+      message: `${req.fullName} arizasi rad etildi.`,
+      request: req,
+      state
+    };
+  }
+
+  const occupancy = getGroupOccupancy(state, groupId);
+  if (!occupancy) {
+    return { ok: false, code: 'GROUP_NOT_FOUND', reason: 'Tanlangan guruh topilmadi.', state };
+  }
+  if (occupancy.freeSeats <= 0) {
+    const alt = state.groups
+      .map((g) => getGroupOccupancy(state, g.id))
+      .find((g) => g.freeSeats > 0);
+    return {
+      ok: false,
+      code: 'GROUP_FULL',
+      reason: `B02 qoidasi: ${occupancy.name} (${occupancy.code}) guruhi to‘lgan (${occupancy.enrolledCount}/${occupancy.capacity}).`,
+      suggestion: alt ? `Bo‘sh guruh mavjud: ${alt.name} (${alt.freeSeats} ta joy).` : 'Bo‘sh guruh yo‘q.',
+      state
+    };
+  }
+
+  const nextStuNum = state.students.length + 1;
+  const student = {
+    id: `STU-${String(nextStuNum).padStart(3, '0')}`,
+    fullName: req.fullName,
+    phone: req.phone,
+    courseId: req.courseId,
+    level: req.level,
+    preferredShift: occupancy.shift,
+    groupId: occupancy.id,
+    status: 'FAOL',
+    enrolledAt: new Date().toISOString()
+  };
+
+  state.students.push(student);
+  req.status = 'TASDIQLANDI';
+  req.assignedGroupId = occupancy.id;
+  req.studentId = student.id;
+  req.reason = `${occupancy.name} (${occupancy.code}) guruhiga biriktirildi`;
+
+  appendLog(
+    state,
+    'ADMIN',
+    'GURUHGA_BIRIKTIRILDI',
+    `${req.fullName} -> ${occupancy.name} (${occupancy.code}, ${occupancy.room}) guruhiga biriktirildi.`
+  );
+
+  return {
+    ok: true,
+    code: 'ENROLLED',
+    message: `${student.fullName} ${occupancy.name} (${occupancy.code}) guruhiga muvaffaqiyatli biriktirildi!`,
+    student,
+    state
+  };
+}
+
+/**
+ * F04 + Namoyish ssenariysi: O'quvchini bir guruhdan boshqa guruhga atomar o'tkazish
+ * (masalan, Ertalabki guruhdan -> Kechki guruhga).
+ */
+function transferStudentGroup(rawState, { studentId, targetGroupId, actor = 'O‘QUVCHI' }) {
+  const state = structuredClone(rawState);
+  const student = state.students.find((s) => s.id === studentId && s.status === 'FAOL');
+  if (!student) {
+    return {
+      ok: false,
+      code: 'STUDENT_NOT_FOUND',
+      reason: 'Faol o‘quvchi topilmadi.',
+      state
+    };
+  }
+
+  if (student.groupId === targetGroupId) {
+    return {
+      ok: false,
+      code: 'SAME_GROUP',
+      reason: 'O‘quvchi allaqachon aynan shu guruhda tahsil olmoqda.',
+      suggestion: 'Boshqa smenadagi guruhni tanlang.',
+      state
+    };
+  }
+
+  const fromGroup = getGroupOccupancy(state, student.groupId);
+  const toGroup = getGroupOccupancy(state, targetGroupId);
+
+  if (!toGroup) {
+    return {
+      ok: false,
+      code: 'TARGET_GROUP_NOT_FOUND',
+      reason: 'Ko‘chirilayotgan guruh topilmadi.',
+      state
+    };
+  }
+
+  if (toGroup.freeSeats <= 0) {
+    appendLog(
+      state,
+      actor,
+      'OCHISH_RAD_ETILDI',
+      `${student.fullName}ni ${toGroup.name} (${toGroup.code}) guruhiga o‘tkazish rad etildi — bo‘sh o‘rin yo‘q (${toGroup.enrolledCount}/${toGroup.capacity}).`
+    );
+    return {
+      ok: false,
+      code: 'TARGET_GROUP_FULL',
+      reason: `B02 qoidasi: ${toGroup.name} (${toGroup.code}) guruhida bo‘sh o‘rin qolmagan (${toGroup.enrolledCount}/${toGroup.capacity} band).`,
+      suggestion: `Hozirgi guruhingizda (${fromGroup ? fromGroup.name : 'amaldagi'}) qolishingiz yoki bo‘sh o‘rin ochilishini kutishingiz mumkin.`,
+      state
+    };
+  }
+
+  const oldGroupId = student.groupId;
+  student.groupId = toGroup.id;
+  student.preferredShift = toGroup.shift;
+
+  const updatedFrom = getGroupOccupancy(state, oldGroupId);
+  const updatedTo = getGroupOccupancy(state, toGroup.id);
+
+  appendLog(
+    state,
+    actor,
+    'GURUH_ALMASHTIRILDI',
+    `${student.fullName} (${student.id}) ${fromGroup.name} (${updatedFrom.enrolledCount}/${updatedFrom.capacity}) -> ${toGroup.name} (${updatedTo.enrolledCount}/${updatedTo.capacity}) guruhiga o‘tkazildi.`
+  );
+
+  return {
+    ok: true,
+    code: 'TRANSFERRED',
+    message: `${student.fullName} "${fromGroup.name}" dan "${toGroup.name}" (${toGroup.timeSlot}, ${toGroup.room}) guruhiga o‘tkazildi!`,
+    fromGroup: {
+      id: updatedFrom.id,
+      name: updatedFrom.name,
+      freeSeats: updatedFrom.freeSeats,
+      enrolledCount: updatedFrom.enrolledCount
+    },
+    toGroup: {
+      id: updatedTo.id,
+      name: updatedTo.name,
+      freeSeats: updatedTo.freeSeats,
+      enrolledCount: updatedTo.enrolledCount
+    },
+    state
+  };
+}
+
+/**
+ * F05: O'qituvchi o'z guruhidagi o'quvchi uchun davomat belgilaydi.
+ */
+function markAttendance(rawState, { groupId, studentId, date, status, teacherId }) {
+  const state = structuredClone(rawState);
+  const validStatuses = ['KELDI', 'KELMADI', 'SABABLI'];
+  if (!validStatuses.includes(status)) {
+    return { ok: false, code: 'INVALID_STATUS', reason: 'Noto‘g‘ri davomat holati.', state };
+  }
+
+  const group = state.groups.find((g) => g.id === groupId);
+  if (!group) {
+    return { ok: false, code: 'GROUP_NOT_FOUND', reason: 'Guruh topilmadi.', state };
+  }
+
+  if (teacherId && group.teacherId !== teacherId) {
+    return {
+      ok: false,
+      code: 'FORBIDDEN_TEACHER',
+      reason: 'B03 qoidasi: O‘qituvchi faqat o‘ziga biriktirilgan guruh davomatini yurita oladi.',
+      state
+    };
+  }
+
+  const student = state.students.find((s) => s.id === studentId && s.groupId === groupId);
+  if (!student) {
+    return {
+      ok: false,
+      code: 'STUDENT_NOT_IN_GROUP',
+      reason: 'Ushbu o‘quvchi mazkur guruh ro‘yxatida mavjud emas.',
+      state
+    };
+  }
+
+  const attendanceDate = String(date || new Date().toISOString().slice(0, 10));
+  const existing = state.attendance.find(
+    (a) => a.groupId === groupId && a.studentId === studentId && a.date === attendanceDate
+  );
+
+  if (existing) {
+    existing.status = status;
+  } else {
+    state.attendance.push({ groupId, date: attendanceDate, studentId, status });
+  }
+
+  appendLog(
+    state,
+    'O‘QITUVCHI',
+    'DAVOMAT_SAQLANDI',
+    `${group.code} (${attendanceDate}): ${student.fullName} -> ${status}`
+  );
+
+  return {
+    ok: true,
+    code: 'ATTENDANCE_SAVED',
+    message: `${student.fullName} uchun davomat (${status}) saqlandi.`,
+    state
+  };
+}
+
+let appState = null;
+let activeTab = 'home';
+let selectedStudentId = 'STU-001';
+let teacherFilter = 'ALL';
+
+const TAB_URLS = {
+  home: 'markaz96://p10.oquv-markazi.uz/bosh-sahifa',
+  enroll: 'markaz96://p10.oquv-markazi.uz/kursga-yozilish',
+  student: 'markaz96://p10.oquv-markazi.uz/oquvchi-kabineti',
+  admin: 'markaz96://p10.oquv-markazi.uz/administrator',
+  teacher: 'markaz96://p10.oquv-markazi.uz/oqituvchi-paneli'
+};
+
+
+const SEED_DATA = {
+  "meta": {
+    "projectCode": "P10",
+    "systemName": "MARKAZ-96 · O‘quv Markazi Axborot Tizimi",
+    "version": "1.0.0",
+    "release": "Birinchi reliz (1 kurs, 2 guruh)"
+  },
+  "courses": [
+    {
+      "id": "KURS-01",
+      "code": "WEB-101",
+      "title": "Web Dasturlash Asoslari (HTML, CSS, JS)",
+      "durationWeeks": 12,
+      "days": "Dushanba, Chorshanba, Juma",
+      "levels": ["Boshlang‘ich", "O‘rta", "Yuqori"],
+      "fee": "850 000 so‘m / oy"
+    }
+  ],
+  "teachers": [
+    {
+      "id": "TCH-01",
+      "name": "Dilshod Karimov",
+      "specialty": "Frontend & Web Asoslari",
+      "shiftLabel": "Ertalabki smena"
+    },
+    {
+      "id": "TCH-02",
+      "name": "Malika Tursunova",
+      "specialty": "JavaScript & Amaliy loyihalar",
+      "shiftLabel": "Kechki smena"
+    }
+  ],
+  "groups": [
+    {
+      "id": "GRP-AM",
+      "courseId": "KURS-01",
+      "code": "AM-101",
+      "name": "Ertalabki guruh",
+      "shift": "Ertalabki",
+      "timeSlot": "09:00 – 11:00",
+      "days": "Du / Chor / Ju",
+      "room": "101-xona",
+      "level": "Boshlang‘ich",
+      "teacherId": "TCH-01",
+      "capacity": 5,
+      "nextLessons": [
+        { "date": "2026-12-18", "topic": "HTML5 Semantik Teglar", "room": "101-xona", "time": "09:00" },
+        { "date": "2026-12-21", "topic": "CSS Box Model va Grid", "room": "101-xona", "time": "09:00" },
+        { "date": "2026-12-23", "topic": "JavaScript O‘zgaruvchilar", "room": "101-xona", "time": "09:00" }
+      ]
+    },
+    {
+      "id": "GRP-PM",
+      "courseId": "KURS-01",
+      "code": "PM-204",
+      "name": "Kechki guruh",
+      "shift": "Kechki",
+      "timeSlot": "18:30 – 20:30",
+      "days": "Du / Chor / Ju",
+      "room": "204-xona",
+      "level": "Boshlang‘ich",
+      "teacherId": "TCH-02",
+      "capacity": 5,
+      "nextLessons": [
+        { "date": "2026-12-18", "topic": "HTML5 Forma va Validatsiya", "room": "204-xona", "time": "18:30" },
+        { "date": "2026-12-21", "topic": "CSS Flexbox va Layout", "room": "204-xona", "time": "18:30" },
+        { "date": "2026-12-23", "topic": "DOM Boshqaruvi Asoslari", "room": "204-xona", "time": "18:30" }
+      ]
+    }
+  ],
+  "students": [
+    {
+      "id": "STU-001",
+      "fullName": "Sardorbek Olimov",
+      "phone": "+998901112233",
+      "courseId": "KURS-01",
+      "level": "Boshlang‘ich",
+      "preferredShift": "Ertalabki",
+      "groupId": "GRP-AM",
+      "status": "FAOL",
+      "enrolledAt": "2026-12-10T09:00:00Z"
+    },
+    {
+      "id": "STU-002",
+      "fullName": "Aziza Rahimova",
+      "phone": "+998902223344",
+      "courseId": "KURS-01",
+      "level": "Boshlang‘ich",
+      "preferredShift": "Ertalabki",
+      "groupId": "GRP-AM",
+      "status": "FAOL",
+      "enrolledAt": "2026-12-10T09:15:00Z"
+    },
+    {
+      "id": "STU-003",
+      "fullName": "Jasur Toshmatov",
+      "phone": "+998903334455",
+      "courseId": "KURS-01",
+      "level": "Boshlang‘ich",
+      "preferredShift": "Ertalabki",
+      "groupId": "GRP-AM",
+      "status": "FAOL",
+      "enrolledAt": "2026-12-10T10:00:00Z"
+    },
+    {
+      "id": "STU-004",
+      "fullName": "Madina Xolmatova",
+      "phone": "+998904445566",
+      "courseId": "KURS-01",
+      "level": "Boshlang‘ich",
+      "preferredShift": "Kechki",
+      "groupId": "GRP-PM",
+      "status": "FAOL",
+      "enrolledAt": "2026-12-11T14:00:00Z"
+    },
+    {
+      "id": "STU-005",
+      "fullName": "Boburmirzo Alimov",
+      "phone": "+998905556677",
+      "courseId": "KURS-01",
+      "level": "Boshlang‘ich",
+      "preferredShift": "Kechki",
+      "groupId": "GRP-PM",
+      "status": "FAOL",
+      "enrolledAt": "2026-12-11T15:20:00Z"
+    },
+    {
+      "id": "STU-006",
+      "fullName": "Ziyoda Ergasheva",
+      "phone": "+998906667788",
+      "courseId": "KURS-01",
+      "level": "Boshlang‘ich",
+      "preferredShift": "Kechki",
+      "groupId": "GRP-PM",
+      "status": "FAOL",
+      "enrolledAt": "2026-12-12T11:10:00Z"
+    },
+    {
+      "id": "STU-007",
+      "fullName": "Rustam Qodirov",
+      "phone": "+998907778899",
+      "courseId": "KURS-01",
+      "level": "Boshlang‘ich",
+      "preferredShift": "Kechki",
+      "groupId": "GRP-PM",
+      "status": "FAOL",
+      "enrolledAt": "2026-12-12T12:30:00Z"
+    }
+  ],
+  "requests": [
+    {
+      "id": "REQ-101",
+      "fullName": "Nilufar Saidova",
+      "phone": "+998908889900",
+      "courseId": "KURS-01",
+      "level": "Boshlang‘ich",
+      "preferredShift": "Ertalabki",
+      "status": "KUTILMOQDA",
+      "reason": "Administrator tekshiruvida",
+      "createdAt": "2026-12-17T08:15:00Z"
+    }
+  ],
+  "attendance": [
+    { "groupId": "GRP-AM", "date": "2026-12-16", "studentId": "STU-001", "status": "KELDI" },
+    { "groupId": "GRP-AM", "date": "2026-12-16", "studentId": "STU-002", "status": "KELDI" },
+    { "groupId": "GRP-AM", "date": "2026-12-16", "studentId": "STU-003", "status": "SABABLI" },
+    { "groupId": "GRP-PM", "date": "2026-12-16", "studentId": "STU-004", "status": "KELDI" },
+    { "groupId": "GRP-PM", "date": "2026-12-16", "studentId": "STU-005", "status": "KELDI" },
+    { "groupId": "GRP-PM", "date": "2026-12-16", "studentId": "STU-006", "status": "KELMADI" },
+    { "groupId": "GRP-PM", "date": "2026-12-16", "studentId": "STU-007", "status": "KELDI" }
+  ],
+  "auditLog": [
+    {
+      "id": "LOG-001",
+      "timestamp": "2026-12-17T08:00:00Z",
+      "actor": "TIZIM",
+      "action": "INIT",
+      "details": "P10 Birinchi reliz ishga tushirildi: 1 kurs (WEB-101), 2 guruh (AM-101: 3/5, PM-204: 4/5)."
+    },
+    {
+      "id": "LOG-002",
+      "timestamp": "2026-12-17T08:15:00Z",
+      "actor": "O‘QUVCHI",
+      "action": "ARIZA_YUBORILDI",
+      "details": "Nilufar Saidova (+998908889900) Ertalabki smenaga so‘rov yubordi."
+    }
+  ]
+}
+;
+const STORAGE_KEY = 'p10_markaz96_proto_v1';
+function loadLocal() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  return raw ? JSON.parse(raw) : structuredClone(SEED_DATA);
+}
+function saveLocal(st) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+}
+async function api(url, options = {}) {
+  const body = options.body ? JSON.parse(options.body) : {};
+  let current = loadLocal();
+  let res;
+  if (url === '/api/state') {
+    res = { ok: true, state: getEnrichedState(current) };
+  } else if (url === '/api/enroll') {
+    const r = submitEnrollmentRequest(current, body);
+    saveLocal(r.state);
+    res = { ...r, state: getEnrichedState(r.state) };
+  } else if (url === '/api/admin/process-request') {
+    const r = processEnrollmentRequest(current, body);
+    if (r.ok) saveLocal(r.state);
+    res = { ...r, state: getEnrichedState(r.state) };
+  } else if (url === '/api/transfer') {
+    const r = transferStudentGroup(current, body);
+    saveLocal(r.state);
+    res = { ...r, state: getEnrichedState(r.state) };
+  } else if (url === '/api/teacher/attendance') {
+    const r = markAttendance(current, body);
+    if (r.ok) saveLocal(r.state);
+    res = { ...r, state: getEnrichedState(r.state) };
+  } else if (url === '/api/demo/reset') {
+    const fresh = structuredClone(SEED_DATA);
+    saveLocal(fresh);
+    res = { ok: true, state: getEnrichedState(fresh) };
+  }
+  if (res && res.state) appState = res.state;
+  return res;
+}
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
+function asciiProgressBar(enrolled, capacity) {
+  const filled = '█'.repeat(Math.min(enrolled, capacity));
+  const empty = '░'.repeat(Math.max(0, capacity - enrolled));
+  return `[${filled}${empty}] ${enrolled}/${capacity} band`;
+}
+
+function showModal({ type = 'info', title, heading, message, suggestion = '' }) {
+  const backdrop = document.getElementById('retroModalBackdrop');
+  const titleBar = document.getElementById('modalTitleBar');
+  const titleText = document.getElementById('modalTitleText');
+  const icon = document.getElementById('modalIcon');
+  const headingEl = document.getElementById('modalHeading');
+  const msgEl = document.getElementById('modalMessage');
+  const sugEl = document.getElementById('modalSuggestion');
+
+  titleBar.classList.remove('is-error', 'is-success');
+  if (type === 'error') {
+    titleBar.classList.add('is-error');
+    icon.textContent = '⛔';
+  } else if (type === 'success') {
+    titleBar.classList.add('is-success');
+    icon.textContent = '✅';
+  } else {
+    icon.textContent = 'ℹ️';
+  }
+
+  titleText.textContent = title;
+  headingEl.textContent = heading;
+  msgEl.textContent = message;
+  if (suggestion) {
+    sugEl.textContent = `Tavsiya: ${suggestion}`;
+    sugEl.style.display = 'block';
+  } else {
+    sugEl.style.display = 'none';
+  }
+
+  backdrop.classList.remove('hidden');
+}
+
+function closeModal() {
+  document.getElementById('retroModalBackdrop').classList.add('hidden');
+}
+
+function switchTab(tabName) {
+  activeTab = tabName;
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    const isMatch = btn.dataset.tab === tabName;
+    btn.classList.toggle('active', isMatch);
+    btn.setAttribute('aria-selected', String(isMatch));
+  });
+  document.querySelectorAll('.tab-panel').forEach((panel) => {
+    panel.classList.toggle('active', panel.id === `tab-${tabName}`);
+  });
+  document.getElementById('addressBar').textContent = TAB_URLS[tabName] || TAB_URLS.home;
+}
+
+function updateStatusAndTicker() {
+  if (!appState) return;
+  const am = appState.groups.find((g) => g.id === 'GRP-AM');
+  const pm = appState.groups.find((g) => g.id === 'GRP-PM');
+  const pending = appState.requests.filter((r) => r.status === 'KUTILMOQDA').length;
+
+  document.getElementById('liveTicker').textContent =
+    `KURS: ${appState.courses[0].code} (${appState.courses[0].title})  |  ` +
+    `ERTALABKI (${am.code}): ${am.enrolledCount}/${am.capacity} band (${am.freeSeats} bo‘sh)  |  ` +
+    `KECHKI (${pm.code}): ${pm.enrolledCount}/${pm.capacity} band (${pm.freeSeats} bo‘sh)  |  ` +
+    `KUTILAYOTGAN ARIZALAR: ${pending} ta`;
+
+  document.getElementById('statusCounts').textContent =
+    `${am.code}: ${am.enrolledCount}/${am.capacity} (${am.freeSeats} bo‘sh) | ${pm.code}: ${pm.enrolledCount}/${pm.capacity} (${pm.freeSeats} bo‘sh)`;
+
+  document.getElementById('crtSummary').innerHTML =
+    `&gt; KURS: ${escapeHtml(appState.courses[0].code)} (FAOL)<br>` +
+    `&gt; ERTALABKI (${am.code}): ${am.freeSeats} BO‘SH O‘RIN<br>` +
+    `&gt; KECHKI (${pm.code}): ${pm.freeSeats} BO‘SH O‘RIN<br>` +
+    `&gt; FAOL O‘QUVCHILAR: ${appState.students.length} NAFAR<br>` +
+    `&gt; AUDIT YOZUVLARI: ${appState.auditLog.length} TA [OK]`;
+}
+
+function renderHome() {
+  const course = appState.courses[0];
+  document.getElementById('homeCourseInfo').innerHTML = `
+    <div>
+      <strong>${escapeHtml(course.code)} · ${escapeHtml(course.title)}</strong><br/>
+      <span class="hint-text">Davomiyligi: ${course.durationWeeks} hafta · Kunlar: ${escapeHtml(course.days)} · Darajalar: ${escapeHtml(course.levels.join(', '))}</span>
+    </div>
+    <span class="status-pill pill-ok">1 KURS · 2 GURUH · ${escapeHtml(course.fee)}</span>
+  `;
+
+  const grid = document.getElementById('homeGroupsGrid');
+  grid.innerHTML = appState.groups
+    .map((g) => {
+      const seatClass = g.freeSeats > 0 ? 'seat-ok' : 'seat-full';
+      const seatLabel = g.freeSeats > 0 ? `${g.freeSeats} ta bo‘sh o‘rin` : 'TO‘LGAN (0 bo‘sh)';
+      return `
+        <article class="group-card">
+          <div class="group-card-head">
+            <span class="group-code-tag">${escapeHtml(g.code)} · ${escapeHtml(g.name)}</span>
+            <span class="seat-badge ${seatClass}">${seatLabel}</span>
+          </div>
+          <table class="kv-table">
+            <tr><td><strong>Dars vaqti:</strong></td><td>${escapeHtml(g.timeSlot)} (${escapeHtml(g.days)})</td></tr>
+            <tr><td><strong>O‘qituvchi:</strong></td><td>${escapeHtml(g.teacher?.name || '')}</td></tr>
+            <tr><td><strong>Xona / Daraja:</strong></td><td>${escapeHtml(g.room)} · ${escapeHtml(g.level)}</td></tr>
+            <tr><td><strong>Sig‘im holati:</strong></td><td>${g.enrolledCount} / ${g.capacity} o‘quvchi</td></tr>
+          </table>
+          <div class="ascii-bar ${g.freeSeats === 0 ? 'is-full' : ''}">
+            ${asciiProgressBar(g.enrolledCount, g.capacity)}
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+}
+
+function renderEnroll() {
+  const courseSel = document.getElementById('inpCourse');
+  courseSel.innerHTML = appState.courses
+    .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.code)} — ${escapeHtml(c.title)}</option>`)
+    .join('');
+
+  const preview = document.getElementById('enrollShiftPreview');
+  preview.innerHTML = appState.groups
+    .map(
+      (g) => `
+      <div class="group-card">
+        <div class="group-card-head">
+          <strong>${escapeHtml(g.name)} (${escapeHtml(g.code)})</strong>
+          <span class="seat-badge ${g.freeSeats > 0 ? 'seat-ok' : 'seat-full'}">
+            ${g.freeSeats > 0 ? `${g.freeSeats} bo‘sh o‘rin` : 'TO‘LGAN (0)'}
+          </span>
+        </div>
+        <div class="hint-text">
+          Vaqt: ${escapeHtml(g.timeSlot)} · Xona: ${escapeHtml(g.room)} · O‘qituvchi: ${escapeHtml(g.teacher?.name || '')}
+        </div>
+      </div>
+    `
+    )
+    .join('');
+}
+
+function renderStudentCabinet() {
+  const select = document.getElementById('selectStudentCabinet');
+  if (!appState.students.some((s) => s.id === selectedStudentId)) {
+    selectedStudentId = appState.students[0]?.id || '';
+  }
+
+  select.innerHTML = appState.students
+    .map(
+      (s) =>
+        `<option value="${escapeHtml(s.id)}" ${s.id === selectedStudentId ? 'selected' : ''}>` +
+        `${escapeHtml(s.fullName)} (${escapeHtml(s.groupCode)} · ${escapeHtml(s.groupName)})` +
+        `</option>`
+    )
+    .join('');
+
+  const student = appState.students.find((s) => s.id === selectedStudentId);
+  const container = document.getElementById('studentCabinetContent');
+  if (!student) {
+    container.innerHTML = '<p>Faol o‘quvchilar topilmadi.</p>';
+    return;
+  }
+
+  const otherGroups = appState.groups.filter((g) => g.id !== student.groupId);
+  const currentGroup = appState.groups.find((g) => g.id === student.groupId);
+
+  container.innerHTML = `
+    <div class="cabinet-card">
+      <h3 class="panel-subtitle">🎓 Amaldagi Guruh va Dars Jadvali</h3>
+      <table class="kv-table" style="margin-bottom:10px;">
+        <tr><td><strong>O‘quvchi ID / F.I.Sh.:</strong></td><td><code>${escapeHtml(student.id)}</code> · <strong>${escapeHtml(student.fullName)}</strong></td></tr>
+        <tr><td><strong>Telefon:</strong></td><td>${escapeHtml(student.phone)}</td></tr>
+        <tr><td><strong>Kurs / Daraja:</strong></td><td>${escapeHtml(student.courseTitle)} (${escapeHtml(student.level)})</td></tr>
+        <tr><td><strong>Amaldagi guruh:</strong></td><td><span class="group-code-tag">${escapeHtml(student.groupCode)}</span> <strong>${escapeHtml(student.groupName)}</strong></td></tr>
+        <tr><td><strong>Xona va Vaqt:</strong></td><td>${escapeHtml(student.room)} · ${escapeHtml(student.timeSlot)} (${escapeHtml(student.days)})</td></tr>
+        <tr><td><strong>O‘qituvchi:</strong></td><td>${escapeHtml(student.teacherName)}</td></tr>
+        <tr><td><strong>Guruhdagi o‘rinlar:</strong></td><td>${currentGroup ? `${currentGroup.enrolledCount}/${currentGroup.capacity} band (${currentGroup.freeSeats} bo‘sh)` : '-'}</td></tr>
+      </table>
+
+      <h3 class="panel-subtitle">📅 Kelgusi darslar jadvali</h3>
+      <table class="retro-table">
+        <thead>
+          <tr><th>Sana</th><th>Vaqt</th><th>Xona</th><th>Mavzu</th></tr>
+        </thead>
+        <tbody>
+          ${(student.nextLessons || [])
+            .map(
+              (l) => `
+              <tr>
+                <td>${escapeHtml(l.date)}</td>
+                <td>${escapeHtml(l.time)}</td>
+                <td>${escapeHtml(l.room)}</td>
+                <td>${escapeHtml(l.topic)}</td>
+              </tr>`
+            )
+            .join('')}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cabinet-card">
+      <h3 class="panel-subtitle">🔄 Guruhni Almashtirish (Namoyish Ssenariysi)</h3>
+      <p class="hint-text" style="margin-top:0;">
+        Ertalabki guruhdan Kechki guruhga (yoki aksincha) o‘tishda eski guruhda o‘rin bo‘shaydi,
+        yangisida o‘rin band bo‘ladi va har ikkala o‘qituvchining ro‘yxati yangilanadi.
+      </p>
+      <div class="form-row" style="margin-bottom:10px;">
+        <label for="selectTargetGroup"><strong>Yangi guruhni tanlang:</strong></label>
+        <select id="selectTargetGroup">
+          ${otherGroups
+            .map(
+              (g) =>
+                `<option value="${escapeHtml(g.id)}">` +
+                `${escapeHtml(g.name)} (${escapeHtml(g.code)}) — ${escapeHtml(g.timeSlot)} · ${
+                  g.freeSeats > 0 ? `${g.freeSeats} ta bo‘sh o‘rin` : '0 bo‘sh o‘rin (TO‘LGAN)'
+                }` +
+                `</option>`
+            )
+            .join('')}
+        </select>
+      </div>
+      <button class="btn-retro btn-primary" id="btnStudentTransfer" type="button">
+        🔄 Tanlangan guruhga o‘tish
+      </button>
+
+      <div style="margin-top:14px;">
+        <h3 class="panel-subtitle">📊 Ikkala guruhdagi joriy holat</h3>
+        ${appState.groups
+          .map(
+            (g) => `
+            <div class="ascii-bar ${g.freeSeats === 0 ? 'is-full' : ''}" style="margin:6px 0;">
+              ${escapeHtml(g.code)} (${escapeHtml(g.name)}): ${asciiProgressBar(g.enrolledCount, g.capacity)} · ${g.freeSeats} bo‘sh
+            </div>`
+          )
+          .join('')}
+      </div>
+    </div>
+  `;
+
+  document.getElementById('btnStudentTransfer')?.addEventListener('click', async () => {
+    const targetGroupId = document.getElementById('selectTargetGroup').value;
+    const res = await api('/api/transfer', {
+      method: 'POST',
+      body: JSON.stringify({ studentId: student.id, targetGroupId, actor: 'O‘QUVCHI' })
+    });
+    renderAll();
+    if (res.ok) {
+      showModal({
+        type: 'success',
+        title: 'GURUH ALMASHTIRILDI (QABUL)',
+        heading: 'Guruh muvaffaqiyatli o‘zgartirildi!',
+        message: res.message,
+        suggestion: 'Endi "05 · O‘qituvchi paneli" bo‘limida ikkala o‘qituvchining yangilangan ro‘yxatini ko‘rishingiz mumkin.'
+      });
+    } else {
+      showModal({
+        type: 'error',
+        title: 'XATOLIK / RAD ETILDI (B02)',
+        heading: 'Guruhga o‘tish rad etildi!',
+        message: res.reason,
+        suggestion: res.suggestion || ''
+      });
+    }
+  });
+}
+
+function renderAdmin() {
+  const reqDiv = document.getElementById('adminRequestsTable');
+  if (appState.requests.length === 0) {
+    reqDiv.innerHTML = '<p>Arizalar mavjud emas.</p>';
+  } else {
+    reqDiv.innerHTML = `
+      <table class="retro-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>F.I.Sh. / Telefon</th>
+            <th>Daraja / Smena</th>
+            <th>Holat</th>
+            <th>Amal</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${appState.requests
+            .map((r) => {
+              const pillClass =
+                r.status === 'TASDIQLANDI' ? 'pill-ok' : r.status === 'RAD_ETILDI' ? 'pill-bad' : 'pill-wait';
+              const actionHtml =
+                r.status === 'KUTILMOQDA'
+                  ? `
+                    <div style="display:flex;flex-direction:column;gap:4px;">
+                      <select class="admin-group-select" data-req="${escapeHtml(r.id)}">
+                        ${appState.groups
+                          .map(
+                            (g) =>
+                              `<option value="${escapeHtml(g.id)}" ${
+                                g.shift === r.preferredShift ? 'selected' : ''
+                              }>${escapeHtml(g.code)} (${g.freeSeats} bo‘sh)</option>`
+                          )
+                          .join('')}
+                      </select>
+                      <div style="display:flex;gap:4px;">
+                        <button class="btn-retro btn-sm btn-accept btn-admin-approve" data-req="${escapeHtml(r.id)}" type="button">✔ Biriktir</button>
+                        <button class="btn-retro btn-sm btn-reject btn-admin-reject" data-req="${escapeHtml(r.id)}" type="button">✕ Rad et</button>
+                      </div>
+                    </div>`
+                  : `<span class="hint-text">${escapeHtml(r.reason)}</span>`;
+
+              return `
+                <tr>
+                  <td><code>${escapeHtml(r.id)}</code></td>
+                  <td><strong>${escapeHtml(r.fullName)}</strong><br/><span class="hint-text">${escapeHtml(r.phone)}</span></td>
+                  <td>${escapeHtml(r.level)}<br/><span class="hint-text">${escapeHtml(r.preferredShift)}</span></td>
+                  <td><span class="status-pill ${pillClass}">${escapeHtml(r.status)}</span></td>
+                  <td>${actionHtml}</td>
+                </tr>`;
+            })
+            .join('')}
+        </tbody>
+      </table>
+    `;
+  }
+
+  document.querySelectorAll('.btn-admin-approve').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const requestId = btn.dataset.req;
+      const selectEl = document.querySelector(`.admin-group-select[data-req="${requestId}"]`);
+      const res = await api('/api/admin/process-request', {
+        method: 'POST',
+        body: JSON.stringify({ requestId, action: 'APPROVE', groupId: selectEl.value })
+      });
+      renderAll();
+      if (res.ok) {
+        showModal({
+          type: 'success',
+          title: 'ADMINISTRATOR · QABUL',
+          heading: 'O‘quvchi guruhga biriktirildi!',
+          message: res.message
+        });
+      } else {
+        showModal({
+          type: 'error',
+          title: 'ADMINISTRATOR · RAD ETILDI',
+          heading: 'Biriktirish imkonsiz!',
+          message: res.reason,
+          suggestion: res.suggestion || ''
+        });
+      }
+    });
+  });
+
+  document.querySelectorAll('.btn-admin-reject').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const requestId = btn.dataset.req;
+      const res = await api('/api/admin/process-request', {
+        method: 'POST',
+        body: JSON.stringify({
+          requestId,
+          action: 'REJECT',
+          rejectReason: 'Administrator tekshiruvi natijasida rad etildi'
+        })
+      });
+      renderAll();
+      showModal({
+        type: 'info',
+        title: 'ARIZA RAD ETILDI',
+        heading: 'Ariza rad etildi',
+        message: res.message
+      });
+    });
+  });
+
+  const monitorDiv = document.getElementById('adminGroupsMonitor');
+  monitorDiv.innerHTML = appState.groups
+    .map((g) => {
+      const other = appState.groups.find((og) => og.id !== g.id);
+      return `
+        <div class="group-card" style="margin-bottom:8px;">
+          <div class="group-card-head">
+            <span><strong>${escapeHtml(g.code)} · ${escapeHtml(g.name)}</strong> (${escapeHtml(g.teacher?.name || '')})</span>
+            <span class="seat-badge ${g.freeSeats > 0 ? 'seat-ok' : 'seat-full'}">${g.enrolledCount}/${g.capacity} band · ${g.freeSeats} bo‘sh</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            ${g.members
+              .map(
+                (m) => `
+                <button class="btn-retro btn-sm btn-quick-move" data-stu="${escapeHtml(m.id)}" data-target="${escapeHtml(other.id)}" type="button" title="${escapeHtml(other.name)} ga o'tkazish">
+                  ${escapeHtml(m.fullName)} → ${escapeHtml(other.code)}
+                </button>`
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+
+  document.querySelectorAll('.btn-quick-move').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const res = await api('/api/transfer', {
+        method: 'POST',
+        body: JSON.stringify({
+          studentId: btn.dataset.stu,
+          targetGroupId: btn.dataset.target,
+          actor: 'ADMIN'
+        })
+      });
+      renderAll();
+      if (res.ok) {
+        showModal({
+          type: 'success',
+          title: 'ADMIN · GURUH O‘ZGARTIRILDI',
+          heading: 'Ko‘chirish muvaffaqiyatli bajarildi!',
+          message: res.message
+        });
+      } else {
+        showModal({
+          type: 'error',
+          title: 'ADMIN · RAD ETILDI (B02)',
+          heading: 'Guruhda bo‘sh o‘rin yo‘q!',
+          message: res.reason,
+          suggestion: res.suggestion || ''
+        });
+      }
+    });
+  });
+
+  const logDiv = document.getElementById('adminAuditLog');
+  logDiv.innerHTML = appState.auditLog
+    .map((entry) => {
+      const isReject = entry.action.includes('RAD');
+      return `
+        <div class="log-entry ${isReject ? 'is-reject' : ''}">
+          [${escapeHtml(entry.id)}] [${escapeHtml(entry.actor)}] <strong>${escapeHtml(entry.action)}</strong><br/>
+          ${escapeHtml(entry.details)}
+        </div>
+      `;
+    })
+    .join('');
+}
+
+function renderTeacher() {
+  const boards = document.getElementById('teacherBoards');
+  const visibleGroups =
+    teacherFilter === 'ALL'
+      ? appState.groups
+      : appState.groups.filter((g) => g.teacherId === teacherFilter);
+
+  boards.classList.toggle('single-col', teacherFilter !== 'ALL');
+  const today = '2026-12-16';
+
+  boards.innerHTML = visibleGroups
+    .map((g) => {
+      return `
+        <article class="teacher-card">
+          <div class="group-card-head">
+            <div>
+              <strong>👨‍🏫 ${escapeHtml(g.teacher?.name || '')}</strong><br/>
+              <span class="hint-text">${escapeHtml(g.code)} · ${escapeHtml(g.name)} (${escapeHtml(g.timeSlot)}, ${escapeHtml(g.room)})</span>
+            </div>
+            <span class="seat-badge ${g.freeSeats > 0 ? 'seat-ok' : 'seat-full'}">
+              ${g.enrolledCount}/${g.capacity} o‘quvchi (${g.freeSeats} bo‘sh)
+            </span>
+          </div>
+
+          <table class="retro-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>O‘quvchi</th>
+                <th>Telefon</th>
+                <th>Davomat (${today})</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${g.members
+                .map((m, idx) => {
+                  const att = appState.attendance.find(
+                    (a) => a.groupId === g.id && a.studentId === m.id && a.date === today
+                  );
+                  const curStatus = att ? att.status : 'KELDI';
+                  return `
+                    <tr>
+                      <td>${idx + 1}</td>
+                      <td><strong>${escapeHtml(m.fullName)}</strong><br/><code>${escapeHtml(m.id)}</code></td>
+                      <td>${escapeHtml(m.phone)}</td>
+                      <td>
+                        <div class="att-btns">
+                          ${['KELDI', 'KELMADI', 'SABABLI']
+                            .map(
+                              (st) =>
+                                `<button class="att-btn ${curStatus === st ? `active-${st}` : ''}" data-group="${escapeHtml(
+                                  g.id
+                                )}" data-stu="${escapeHtml(m.id)}" data-teacher="${escapeHtml(
+                                  g.teacherId
+                                )}" data-status="${st}" type="button">${st}</button>`
+                            )
+                            .join('')}
+                        </div>
+                      </td>
+                    </tr>`;
+                })
+                .join('')}
+            </tbody>
+          </table>
+        </article>
+      `;
+    })
+    .join('');
+
+  document.querySelectorAll('.att-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      await api('/api/teacher/attendance', {
+        method: 'POST',
+        body: JSON.stringify({
+          groupId: btn.dataset.group,
+          studentId: btn.dataset.stu,
+          teacherId: btn.dataset.teacher,
+          date: today,
+          status: btn.dataset.status
+        })
+      });
+      renderAll();
+      document.getElementById('statusMain').textContent =
+        `DAVOMAT SAQLANDI · ${btn.dataset.stu} -> ${btn.dataset.status}`;
+    });
+  });
+}
+
+function renderAll() {
+  if (!appState) return;
+  updateStatusAndTicker();
+  renderHome();
+  renderEnroll();
+  renderStudentCabinet();
+  renderAdmin();
+  renderTeacher();
+}
+
+async function init() {
+  // Navigation tabs & desktop shortcuts
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+  document.querySelectorAll('[data-goto]').forEach((btn) => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.goto));
+  });
+  document.querySelectorAll('.desktop-shortcut').forEach((btn) => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.nav));
+  });
+
+  // Modal close
+  document.getElementById('modalOkBtn').addEventListener('click', closeModal);
+  document.getElementById('modalCloseX').addEventListener('click', closeModal);
+
+  // Student selector
+  document.getElementById('selectStudentCabinet').addEventListener('change', (e) => {
+    selectedStudentId = e.target.value;
+    renderStudentCabinet();
+  });
+
+  // Teacher filters
+  document.querySelectorAll('.teacher-filter').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      teacherFilter = btn.dataset.teacher;
+      document.querySelectorAll('.teacher-filter').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTeacher();
+    });
+  });
+
+  // Enrollment form
+  document.getElementById('enrollForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const payload = {
+      fullName: form.fullName.value,
+      phone: form.phone.value,
+      courseId: form.courseId.value,
+      level: form.level.value,
+      preferredShift: form.preferredShift.value
+    };
+    const res = await api('/api/enroll', { method: 'POST', body: JSON.stringify(payload) });
+    renderAll();
+    if (res.ok) {
+      form.reset();
+      showModal({
+        type: 'success',
+        title: 'ARIZA QABUL QILINDI (F01)',
+        heading: 'Kursga yozilish so‘rovi yaratildi!',
+        message: res.message,
+        suggestion: 'Endi "04 · Administrator" bo‘limidan ushbu o‘quvchini mos guruhga biriktirishingiz mumkin.'
+      });
+    } else {
+      showModal({
+        type: 'error',
+        title: `RAD ETILDI (${res.code})`,
+        heading: 'Ariza qabul qilinmadi!',
+        message: res.reason,
+        suggestion: res.suggestion || ''
+      });
+    }
+  });
+
+  document.getElementById('btnFillDuplicate').addEventListener('click', () => {
+    document.getElementById('inpFullName').value = 'Sardorbek Olimov';
+    document.getElementById('inpPhone').value = '+998901112233';
+    document.getElementById('inpShift').value = 'Ertalabki';
+  });
+
+  // Reset demo
+  async function resetDemo(silent = false) {
+    await api('/api/demo/reset', { method: 'POST' });
+    selectedStudentId = 'STU-001';
+    renderAll();
+    if (!silent) {
+      showModal({
+        type: 'info',
+        title: 'DEMO TIKLANDI',
+        heading: 'Boshlang‘ich holat qayta tiklandi',
+        message: '1 ta kurs (WEB-101) va 2 ta guruh (AM-101: 3/5, PM-204: 4/5) boshlang‘ich holatga qaytdi.'
+      });
+    }
+  }
+  document.getElementById('btnResetDemo').addEventListener('click', () => resetDemo(false));
+
+  // Guided Demo Scenario Buttons
+  document.getElementById('demoStep1').addEventListener('click', async () => {
+    await resetDemo(true);
+    switchTab('home');
+    document.getElementById('statusMain').textContent = '1-QADAM: Boshlang‘ich holat (AM-101: 2 bo‘sh, PM-204: 1 bo‘sh)';
+  });
+
+  document.getElementById('demoStep2').addEventListener('click', async () => {
+    await resetDemo(true);
+    selectedStudentId = 'STU-001';
+    switchTab('student');
+    const res = await api('/api/transfer', {
+      method: 'POST',
+      body: JSON.stringify({ studentId: 'STU-001', targetGroupId: 'GRP-PM', actor: 'O‘QUVCHI' })
+    });
+    renderAll();
+    if (res.ok) {
+      showModal({
+        type: 'success',
+        title: 'NAMOYISH · 2-QADAM (QABUL)',
+        heading: 'Ertalabki → Kechki guruhga o‘tildi!',
+        message: res.message,
+        suggestion: 'Ertalabki guruhda o‘rin bo‘shadi (3 bo‘sh), Kechki guruhda o‘rin band bo‘ldi (5/5 to‘ldi)!'
+      });
+    }
+  });
+
+  document.getElementById('demoStep3').addEventListener('click', async () => {
+    switchTab('student');
+    const res = await api('/api/transfer', {
+      method: 'POST',
+      body: JSON.stringify({ studentId: 'STU-002', targetGroupId: 'GRP-PM', actor: 'O‘QUVCHI' })
+    });
+    renderAll();
+    showModal({
+      type: 'error',
+      title: 'NAMOYISH · 3-QADAM (RAD ETISH)',
+      heading: 'Bo‘sh joy yo‘qligi sababli rad etildi!',
+      message: res.reason,
+      suggestion: res.suggestion || ''
+    });
+  });
+
+  document.getElementById('demoStep4').addEventListener('click', () => {
+    teacherFilter = 'ALL';
+    document.querySelectorAll('.teacher-filter').forEach((b) => {
+      b.classList.toggle('active', b.dataset.teacher === 'ALL');
+    });
+    switchTab('teacher');
+    renderTeacher();
+    document.getElementById('statusMain').textContent = '4-QADAM: Ikkala o‘qituvchi yangilangan ro‘yxatni ko‘rmoqda';
+  });
+
+  // Load initial state
+  await api('/api/state');
+  renderAll();
+}
+
+init();
+
+</script>
+</body>
+</html>
