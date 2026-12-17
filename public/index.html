@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARKAZ-96 · P10 O‘quv markazida kursga yozilish va guruh boshqaruvi</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="desktop-bg">
+    <!-- Desktop shortcut icons (1990s workstation touch) -->
+    <aside class="desktop-icons" aria-hidden="true">
+      <button class="desktop-shortcut" data-nav="home" type="button">
+        <span class="pixel-icon">🖥️</span>
+        <span>Markaz-96.exe</span>
+      </button>
+      <button class="desktop-shortcut" data-nav="enroll" type="button">
+        <span class="pixel-icon">📝</span>
+        <span>Ariza.frm</span>
+      </button>
+      <button class="desktop-shortcut" data-nav="student" type="button">
+        <span class="pixel-icon">🎓</span>
+        <span>Kabinet.dat</span>
+      </button>
+      <button class="desktop-shortcut" data-nav="admin" type="button">
+        <span class="pixel-icon">🗄️</span>
+        <span>Admin_DB</span>
+      </button>
+      <button class="desktop-shortcut" data-nav="teacher" type="button">
+        <span class="pixel-icon">📋</span>
+        <span>Davomat.log</span>
+      </button>
+    </aside>
+
+    <!-- Main 1995-era OS Window -->
+    <main class="win95-window" role="application" aria-label="MARKAZ-96 O'quv Markazi Tizimi">
+      <!-- Title Bar -->
+      <header class="title-bar">
+        <div class="title-bar-left">
+          <span class="app-badge">P10</span>
+          <span class="title-text">MARKAZ-96 — O‘quv markazida kursga yozilish va guruh boshqaruvi [v1.0 · 1996 Edition]</span>
+        </div>
+        <div class="title-bar-controls" aria-hidden="true">
+          <button class="win-ctrl" type="button" title="Kichraytirish">_</button>
+          <button class="win-ctrl" type="button" title="Kattalashtirish">□</button>
+          <button class="win-ctrl close-ctrl" type="button" title="Yopish">✕</button>
+        </div>
+      </header>
+
+      <!-- Classic Menu Bar -->
+      <div class="menu-bar">
+        <span class="menu-item"><u>F</u>ayl</span>
+        <span class="menu-item"><u>K</u>o‘rinish</span>
+        <span class="menu-item"><u>G</u>uruhlar</span>
+        <span class="menu-item"><u>J</u>adval</span>
+        <span class="menu-item"><u>Y</u>ordam</span>
+        <span class="menu-right-tag">DIK1305 · P10 · MODULLI MONOLIT</span>
+      </div>
+
+      <!-- Netscape-style Address & Navigation Toolbar -->
+      <div class="browser-toolbar">
+        <div class="addr-label">Manzil:</div>
+        <div class="addr-box" id="addressBar">markaz96://p10.oquv-markazi.uz/bosh-sahifa</div>
+        <button class="btn-retro btn-sm" id="btnResetDemo" type="button" title="Boshlang'ich holatga qaytarish">
+          ↺ Demo Tiklash
+        </button>
+      </div>
+
+      <!-- 1990s Scrolling Marquee / Live Telemetry Bar -->
+      <div class="ticker-strip">
+        <span class="ticker-badge">JONLI HOLAT</span>
+        <div class="ticker-viewport">
+          <div class="ticker-track" id="liveTicker">
+            P10 Birinchi reliz yuklanmoqda...
+          </div>
+        </div>
+      </div>
+
+      <!-- Guided Demo Walkthrough Strip -->
+      <section class="demo-bar" aria-label="Namoyish ssenariysi">
+        <span class="demo-title">⚡ P10 NAMOYISH SSENARIYSI:</span>
+        <button class="btn-retro btn-demo" id="demoStep1" type="button">1. Boshlang‘ich holat</button>
+        <button class="btn-retro btn-demo" id="demoStep2" type="button">2. Ertalabki → Kechki (Qabul)</button>
+        <button class="btn-retro btn-demo" id="demoStep3" type="button">3. To‘lgan guruhga urinish (Rad etish)</button>
+        <button class="btn-retro btn-demo" id="demoStep4" type="button">4. Ikkala o‘qituvchini ko‘rish</button>
+      </section>
+
+      <!-- Main Folder Tabs -->
+      <nav class="tab-strip" role="tablist">
+        <button class="tab-btn active" data-tab="home" role="tab" aria-selected="true" type="button">
+          01 · Bosh sahifa
+        </button>
+        <button class="tab-btn" data-tab="enroll" role="tab" aria-selected="false" type="button">
+          02 · Kursga yozilish
+        </button>
+        <button class="tab-btn" data-tab="student" role="tab" aria-selected="false" type="button">
+          03 · O‘quvchi kabineti
+        </button>
+        <button class="tab-btn" data-tab="admin" role="tab" aria-selected="false" type="button">
+          04 · Administrator
+        </button>
+        <button class="tab-btn" data-tab="teacher" role="tab" aria-selected="false" type="button">
+          05 · O‘qituvchi paneli
+        </button>
+      </nav>
+
+      <!-- Content Area -->
+      <div class="window-body">
+        <!-- TAB 1: HOME / W01 -->
+        <section id="tab-home" class="tab-panel active">
+          <div class="retro-hero">
+            <div class="hero-left">
+              <div class="hero-kicker">
+                <span class="blink-tag">YANGI QABUL · 1996/2026</span>
+                <span>LOYIHA KODI: <strong>P10</strong></span>
+              </div>
+              <h1 class="serif-headline">O‘quv Markazida Kursga Yozilish va Guruh Boshqaruvi</h1>
+              <p class="hero-desc">
+                Dars vaqti, o‘qituvchi va bo‘sh o‘rinlarni yagona tizimda hisobga oluvchi
+                <strong>1990-yillar retro ishchi stoli</strong> uslubidagi axborot platformasi.
+                Guruh o‘zgarganda o‘quvchi va har ikkala o‘qituvchi jadvali bir zumda yangilanadi.
+              </p>
+              <div class="hero-actions">
+                <button class="btn-retro btn-primary" data-goto="enroll" type="button">📝 Kursga yozilish →</button>
+                <button class="btn-retro" data-goto="student" type="button">🎓 O‘quvchi kabineti</button>
+                <button class="btn-retro" data-goto="admin" type="button">🛡️ Administrator</button>
+              </div>
+            </div>
+            <div class="hero-right">
+              <div class="crt-terminal">
+                <div class="crt-header">C:\MARKAZ96\STATUS.SYS</div>
+                <div class="crt-body" id="crtSummary">
+                  > KURS: WEB-101 (FAOL)<br />
+                  > GURUHLAR: 2 TA (AM-101, PM-204)<br />
+                  > QOIDA B01: TAKRORIY ARIZA TAQIQI<br />
+                  > QOIDA B02: SIG‘IM NAZORATI<br />
+                  > BAZA: JSON/MODULLI MONOLIT [OK]
+                </div>
+              </div>
+              <div class="hit-counter-box">
+                <span>TIZIM HISOBLAGICHI:</span>
+                <span class="odometer" id="visitCounter">001996</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Course & 2 Groups Grid -->
+          <div class="section-box">
+            <div class="box-legend">Birinchi reliz: 1 ta kurs va 2 ta faol guruh</div>
+            <div id="homeCourseInfo" class="course-banner"></div>
+            <div id="homeGroupsGrid" class="groups-grid"></div>
+          </div>
+        </section>
+
+        <!-- TAB 2: ENROLLMENT / W02 -->
+        <section id="tab-enroll" class="tab-panel">
+          <div class="two-col-layout">
+            <div class="section-box">
+              <div class="box-legend">W02 · Kursga yozilish so‘rovi (F01)</div>
+              <form id="enrollForm" class="retro-form">
+                <div class="form-row">
+                  <label for="inpFullName">F.I.Sh. (To‘liq ism):</label>
+                  <input id="inpFullName" name="fullName" type="text" placeholder="Masalan: Dilnoza Karimova" required />
+                </div>
+                <div class="form-row">
+                  <label for="inpPhone">Telefon raqami (+998...):</label>
+                  <input id="inpPhone" name="phone" type="text" placeholder="+998909998877" required />
+                </div>
+                <div class="form-row">
+                  <label for="inpCourse">Kurs:</label>
+                  <select id="inpCourse" name="courseId"></select>
+                </div>
+                <div class="form-row">
+                  <label for="inpLevel">Bilim darajasi:</label>
+                  <select id="inpLevel" name="level">
+                    <option value="Boshlang‘ich">Boshlang‘ich</option>
+                    <option value="O‘rta">O‘rta</option>
+                    <option value="Yuqori">Yuqori</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="inpShift">Qulay dars vaqti (Smena):</label>
+                  <select id="inpShift" name="preferredShift">
+                    <option value="Ertalabki">Ertalabki (09:00 – 11:00)</option>
+                    <option value="Kechki">Kechki (18:30 – 20:30)</option>
+                  </select>
+                </div>
+
+                <div class="form-actions">
+                  <button class="btn-retro btn-primary" type="submit">💾 So‘rov yuborish (Qabul)</button>
+                  <button class="btn-retro" id="btnFillDuplicate" type="button" title="B01 qoidasini tekshirish">
+                    ⚠ Takroriy raqam testi (B01)
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="section-box">
+              <div class="box-legend">Avtomatik qoidalar va jonli bo‘sh o‘rinlar</div>
+              <div class="rules-checklist">
+                <div class="rule-card">
+                  <strong>B01 · Takroriy ariza himoyasi:</strong>
+                  <p>Bir xil telefon raqami (+998...) bitta kursga ikki marta ariza yuborsa, tizim sababini ko‘rsatib rad etadi; avvalgi ma’lumot o‘chmaydi.</p>
+                </div>
+                <div class="rule-card">
+                  <strong>B02 · Bo‘sh o‘rin nazorati:</strong>
+                  <p>Tanlangan smenadagi guruhda bo‘sh joy <code>0</code> bo‘lsa, so‘rov rad etiladi va tizim boshqa bo‘sh guruhni taklif qiladi.</p>
+                </div>
+              </div>
+              <div id="enrollShiftPreview" class="shift-preview-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: STUDENT CABINET / W03 -->
+        <section id="tab-student" class="tab-panel">
+          <div class="section-box">
+            <div class="box-legend">W03 · O‘quvchi kabineti va guruhni almashtirish (F04)</div>
+            <div class="selector-strip">
+              <label for="selectStudentCabinet"><strong>Faol o‘quvchini tanlang:</strong></label>
+              <select id="selectStudentCabinet"></select>
+              <span class="hint-text">(Namoyish uchun: Sardorbek Olimov — Ertalabki guruhda)</span>
+            </div>
+
+            <div id="studentCabinetContent" class="two-col-layout"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: ADMIN PANEL / W04 -->
+        <section id="tab-admin" class="tab-panel">
+          <div class="section-box">
+            <div class="box-legend">W04 · Administrator boshqaruv markazi (F02, F06)</div>
+            <div class="admin-grid">
+              <div>
+                <h3 class="panel-subtitle">1. Kelib tushgan arizalar (Qabul / Rad etish)</h3>
+                <div id="adminRequestsTable"></div>
+
+                <h3 class="panel-subtitle" style="margin-top:14px;">2. Guruhlar sig‘imi va tezkor ko‘chirish</h3>
+                <div id="adminGroupsMonitor"></div>
+              </div>
+              <div>
+                <h3 class="panel-subtitle">3. Tizim Audit Jurnali (Jonli Log)</h3>
+                <div id="adminAuditLog" class="crt-log-box"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: TEACHER PANEL / W05 -->
+        <section id="tab-teacher" class="tab-panel">
+          <div class="section-box">
+            <div class="box-legend">W05 · O‘qituvchi kabineti: Guruhlar, Jadval va Davomat (F05)</div>
+            <div class="selector-strip">
+              <label><strong>Ko‘rinish rejimi:</strong></label>
+              <button class="btn-retro btn-sm teacher-filter active" data-teacher="ALL" type="button">Ikkala o‘qituvchi (Yonma-yon)</button>
+              <button class="btn-retro btn-sm teacher-filter" data-teacher="TCH-01" type="button">Dilshod Karimov (Ertalabki)</button>
+              <button class="btn-retro btn-sm teacher-filter" data-teacher="TCH-02" type="button">Malika Tursunova (Kechki)</button>
+            </div>
+            <div id="teacherBoards" class="teacher-boards"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Classic Win95 Sunken Status Bar -->
+      <footer class="status-bar">
+        <div class="status-pane" id="statusMain">TAYYOR · P10 O‘quv markazi tizimi ishlamoqda</div>
+        <div class="status-pane status-mid" id="statusCounts">AM-101: -/- | PM-204: -/-</div>
+        <div class="status-pane status-right">1996 RETRO MODE · UTF-8</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Authentic 1990s Modal Dialog for Acceptance / Rejection -->
+  <div id="retroModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="win95-modal" id="retroModalBox">
+      <div class="title-bar modal-title-bar" id="modalTitleBar">
+        <span id="modalTitleText">XABARNOMA</span>
+        <button class="win-ctrl close-ctrl" id="modalCloseX" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-icon" id="modalIcon">ℹ️</div>
+        <div class="modal-text">
+          <p class="modal-heading" id="modalHeading"></p>
+          <p class="modal-message" id="modalMessage"></p>
+          <p class="modal-suggestion" id="modalSuggestion"></p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-retro btn-primary" id="modalOkBtn" type="button">OK (Davom etish)</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
