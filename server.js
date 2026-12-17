@@ -49,10 +49,13 @@ export function createAppServer(options = {}) {
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === __filename;
+const { server: defaultServer } = createAppServer();
+
 if (isMain) {
   const PORT = Number(process.env.PORT || 3010);
-  const { server } = createAppServer();
-  server.listen(PORT, '127.0.0.1', () => {
+  defaultServer.listen(PORT, '127.0.0.1', () => {
     console.log(`MARKAZ-96 (P10) server ishga tushdi: http://127.0.0.1:${PORT}`);
   });
 }
+
+export default defaultServer;
